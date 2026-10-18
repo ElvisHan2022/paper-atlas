@@ -17,6 +17,8 @@ Python 3.11, conda env `atlas`, Windows-first (use `pathlib`, no shell-specific 
 - `pipeline.py` review writer + independent verifier + topic clusters + step log
 - `opportunities.py` the first results tab: cited gaps, angles and MVPs, audited by the same
   verifier; every other tab is evidence for it
+- `export.py` a saved search as Markdown (for another model to check) or a shareable report page
+  (save as PDF from the browser); never includes private fit, entry score or priors
 - `llm.py` the only place that calls the Anthropic API (JSON, retry once, optional cache)
 - `config.py` every model name, price, threshold, source limit and lens
 - `templates/app.html` the whole UI (plain HTML/CSS/JS, no build step)

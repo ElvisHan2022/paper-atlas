@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote
 
 import config
+import export
 import landscape
 import landscape_report
 import llm
@@ -105,6 +106,15 @@ def method_facts():
     }
 
 
+def saved_run(name):
+    """A saved search by file name, or None. Only plain names inside RUNS_DIR; no "../" tricks."""
+    name = unquote(name)
+    path = config.RUNS_DIR / name
+    if "/" in name or "\\" in name or not name.endswith(".json") or not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def recent_runs(limit=6):
     if not config.RUNS_DIR.exists():
         return []
@@ -126,6 +136,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_text(self, text, kind, download=None):
+        body = text.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", f"{kind}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        if download:
+            self.send_header("Content-Disposition", f'attachment; filename="{download}"')
         self.end_headers()
         self.wfile.write(body)
 
@@ -176,13 +196,24 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/runs":
             self.send_json(recent_runs())
         elif self.path.startswith("/api/runs/"):
-            name = unquote(self.path.rsplit("/", 1)[-1])
-            path = config.RUNS_DIR / name
-            # Only plain file names inside RUNS_DIR; no "../" tricks.
-            if "/" in name or "\\" in name or not name.endswith(".json") or not path.exists():
+            run = saved_run(self.path.rsplit("/", 1)[-1])
+            if run is None:
                 self.send_json({"error": "not found"}, 404)
             else:
-                self.send_json(json.loads(path.read_text(encoding="utf-8")))
+                self.send_json(run)
+        elif self.path.startswith(("/export/", "/report/")):
+            # /export/<run>.json -> Markdown for another model; /report/<run>.json -> shareable page.
+            path, _, query = self.path.partition("?")
+            name = path.rsplit("/", 1)[-1]
+            run = saved_run(name)
+            if run is None:
+                self.send_json({"error": "not found"}, 404)
+            elif path.startswith("/export/"):
+                self.send_text(export.to_markdown(run), "text/markdown",
+                               download=name.replace(".json", ".md") if "download" in query else None)
+            else:
+                self.send_text(export.to_html(run), "text/html",
+                               download=name.replace(".json", ".html") if "download" in query else None)
         else:
             self.send_json({"error": "not found"}, 404)
 

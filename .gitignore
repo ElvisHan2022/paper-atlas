@@ -8,3 +8,4 @@ outputs/runs/
 landscape/private/
 landscape/field_scores.*
 outputs/landscape*
+outputs/exports/

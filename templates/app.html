@@ -282,6 +282,11 @@
   .chip-btn { border: 0; background: none; padding: 0; cursor: pointer; color: var(--accent); font: inherit;
               display: inline-flex; align-items: center; gap: 6px; }
   .chip-btn .dot { width: 8px; height: 8px; }
+  .export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .export-row a, .export-row button { border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 14px; min-height: 36px; font: inherit; font-size: 13.5px; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; }
+  .export-row a:hover, .export-row button:hover { border-color: var(--accent); }
   details.search-details { margin-top: 10px; color: var(--muted); font-size: 14px; }
   details.search-details > summary { cursor: pointer; color: var(--faint); }
   details.search-details p { margin: 8px 0 0; }
@@ -567,6 +572,7 @@
     <div class="result-head">
       <h1 id="res-title"></h1>
       <div class="meta" id="res-meta"></div>
+      <div class="export-row" id="export-row"></div>
       <div id="res-criteria"></div>
     </div>
     <div class="tabs" role="tablist" aria-label="Results">
@@ -884,11 +890,27 @@ function renderResults(r) {
       <p><b>Relevance criteria:</b> ${esc(r.criteria)}</p>
       ${r.lens && r.lens.criteria ? `<p><b>${esc(r.lens.label)} lens:</b> ${esc(r.lens.criteria)}</p>` : ""}
     </details>`;
+  const file = encodeURIComponent((r.run_id || "") + ".json");
+  $("#export-row").innerHTML = r.run_id ? `
+    <button type="button" id="copy-md" title="Copies everything a model needs to check the findings">Copy for Claude</button>
+    <a href="/export/${file}?download" download>Download .md</a>
+    <a href="/report/${file}" target="_blank" rel="noopener" title="A clean page to share; use Save as PDF there">Share / PDF</a>` : "";
   $("#mini-q").value = "";
   renderOpportunities(r); renderPapers(r); renderReview(r); renderTopics(r); renderRubric(r);
   show("results");
   selectTab("opportunities");
 }
+
+$("#export-row").addEventListener("click", async e => {
+  if (!e.target.closest("#copy-md")) return;
+  const b = e.target.closest("#copy-md");
+  try {
+    const text = await (await fetch("/export/" + encodeURIComponent(state.result.run_id + ".json"))).text();
+    await navigator.clipboard.writeText(text);
+    b.textContent = "Copied ✓";
+  } catch { b.textContent = "Couldn't copy; use Download .md"; }
+  setTimeout(() => { b.textContent = "Copy for Claude"; }, 2500);
+});
 
 document.querySelector(".tabs").addEventListener("click", e => {
   const t = e.target.closest("[data-tab]");

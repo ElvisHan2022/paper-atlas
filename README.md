@@ -59,6 +59,13 @@ Results open on **Opportunities to contribute**. Everything after it is the evid
 
 **How it works** (link at the bottom of the home page, or http://127.0.0.1:8000/#how) explains every step, from your keywords to the landscape update, with the numbers read live from `config.py`, and shows the current landscape and anything waiting for your review. The crowding-versus-momentum map is at http://127.0.0.1:8000/landscape.
 
+**Export a search.** Three buttons sit under every result's title:
+- **Copy for Claude** copies a Markdown version to paste into another model (for example Opus) to check the findings. It includes every claim with its citations, each paper's abstract and evidence quotes, the checker's verdicts, and a short brief telling the model what to verify.
+- **Download .md** saves the same file.
+- **Share / PDF** opens a clean report page; its *Save as PDF* button prints it to PDF, and the page itself is one self-contained HTML file you can send.
+
+Exports never include your private fit, the entry score built from it, or your priors, so they are safe to share. From the command line: `python export.py outputs/runs/<run>.json` writes both files to `outputs/exports/`.
+
 Finished searches are saved in `outputs/runs/` and listed under "Recent searches". A search costs a few cents with Haiku.
 
 **Where the key goes:** in a file named `.env` in the `paper-atlas` folder on your computer, next to `app.py` (never in GitHub). When `python app.py` starts, it prints the exact path it reads and whether Anthropic accepted the key.
