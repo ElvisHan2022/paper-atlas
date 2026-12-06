@@ -172,6 +172,11 @@ LANDSCAPE_MIN_EXTRACTED = 3   # fewer extracted papers than this say nothing abo
 LANDSCAPE_OPEN_DATA_MIN = 0.2  # below this open-data rate, suggest a lower data_access prior
 LANDSCAPE_YEARS = (2021, 2026)  # OpenAlex count window
 LANDSCAPE_COUNTS_MAX_AGE_DAYS = 7  # refresh_counts.py refetches cached counts older than this
+# OpenAlex indexes all of science; count only Life Sciences (1) and Health Sciences (4), the
+# scope PubMed covers, so "wearable" stops counting electronics and "digital twin" factories.
+LANDSCAPE_OPENALEX_DOMAINS = "1|4"
+LANDSCAPE_ARXIV_YEARS = (2021, 2025)  # arXiv growth compares these two years
+LANDSCAPE_ARXIV_MIN_PAPERS = 10  # fewer arXiv papers than this in the later year say nothing about growth
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",
                       "large language model", "neural network"]
