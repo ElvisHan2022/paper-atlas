@@ -112,7 +112,7 @@ is in `landscape/CONTEXT.md` and `docs/LANDSCAPE_SPEC.md`.
 
 ```bash
 python landscape.py --rescore-only           # rescore and redraw the map
-python refresh_counts.py --source openalex   # fresh paper counts for every field
+python refresh_counts.py                     # fresh OpenAlex and arXiv counts for every field
 python run_all.py --topic "..." --no-landscape  # a command-line run that leaves the map alone
 ```
 
