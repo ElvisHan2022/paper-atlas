@@ -172,6 +172,27 @@ LANDSCAPE_MIN_EXTRACTED = 3   # fewer extracted papers than this say nothing abo
 LANDSCAPE_OPEN_DATA_MIN = 0.2  # below this open-data rate, suggest a lower data_access prior
 LANDSCAPE_YEARS = (2021, 2026)  # OpenAlex count window
 LANDSCAPE_COUNTS_MAX_AGE_DAYS = 7  # refresh_counts.py refetches cached counts older than this
+# OpenAlex indexes all of science; count only Life Sciences (1) and Health Sciences (4), the
+# scope PubMed covers, so "wearable" stops counting electronics and "digital twin" factories.
+LANDSCAPE_OPENALEX_DOMAINS = "1|4"
+LANDSCAPE_ARXIV_YEARS = (2021, 2025)  # arXiv growth compares these two years
+LANDSCAPE_ARXIV_MIN_PAPERS = 10  # fewer arXiv papers than this in the later year say nothing about growth
+YEARLY_COUNTS_YEARS = (2010, 2026)  # yearly_counts.py window; the last year is partial
+YEARLY_COUNTS_DIR = DATA_DIR / "yearly_counts"
+YEARLY_COUNTS_TYPES = "article|review"  # papers only; OpenAlex added ~800k deposited datasets in 2024-25
+GROWTH_WINDOWS = ((2017, 2021), (2021, 2025))  # equal four-year spans; 2021-25 matches the landscape
+GROWTH_MIN_COUNT = 20  # fewer papers than this in the start year: growth is "new", not a ratio
+# Trend shapes (trend_shapes.py), read from each count's share of its baseline. Fixed from the
+# shape definitions in backtest_terms.json before any shape was scored; change only with a reason.
+SHAPE_EMERGING_YEARS = 3   # first reached GROWTH_MIN_COUNT within this many full years: emerging
+SHAPE_NEAR_PEAK = 0.75     # share still at least this fraction of its peak: rising or level
+SHAPE_RISE_RATIO = 2.0     # share doubled within SHAPE_RISE_SPAN years at some point: s-curve
+SHAPE_RISE_SPAN = 4
+SHAPE_HOLD = 0.8           # share fell but papers stayed at this fraction of their peak: absorbed
+SHAPE_SETTLED = 1.3        # last three years' share within this ratio of each other: settled
+SHAPE_FAD_FLOOR = 0.25     # fell below this fraction of peak share: a fad, not a plateau
+BACKTEST_RISE_TOLERANCE = 1  # detected take-off within this many years of the expected one
+BACKTEST_TERMS = LANDSCAPE_SEED_DIR / "backtest_terms.json"  # frozen before any count was seen
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",
                       "large language model", "neural network"]

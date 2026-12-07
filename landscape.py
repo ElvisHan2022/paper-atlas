@@ -327,7 +327,12 @@ def latest_counts(observations):
         if data.get("rct") is not None:
             rct[o["field"]] = (data["rct"], data["n2025"])
         if data.get("share_adj_2025_vs_2021") is not None:
-            arxiv[o["field"]] = data["share_adj_2025_vs_2021"]
+            # A handful of papers says nothing about growth: 2 -> 6 is "x3" by chance.
+            min_n = config.LANDSCAPE_ARXIV_MIN_PAPERS
+            if data.get("arxiv_2025", min_n) >= min_n:
+                arxiv[o["field"]] = data["share_adj_2025_vs_2021"]
+            else:
+                arxiv.pop(o["field"], None)
     return by_source, rct, arxiv
 
 

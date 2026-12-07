@@ -82,7 +82,8 @@
       "queries": {
         "pubmed": "\"dataset shift\" OR \"model drift\" OR \"performance drift\" OR \"distribution shift\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "\"distribution shift\" AND clinical (2026 value suspect)"
+        "arxiv_datacite": "\"distribution shift\" AND clinical (2026 value suspect)",
+        "arxiv": "(abs:\"dataset shift\" OR abs:\"distribution shift\" OR abs:\"model drift\" OR abs:\"performance drift\") AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:hospital)"
       },
       "priors": {
         "data_access": 3,
@@ -134,7 +135,8 @@
       "queries": {
         "pubmed": "\"large language model\" OR \"large language models\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "(evaluation OR benchmark) AND (LLM OR LLMs) AND (medical OR clinical)"
+        "arxiv_datacite": "(evaluation OR benchmark) AND (LLM OR LLMs) AND (medical OR clinical)",
+        "arxiv": "(abs:\"large language model\" OR abs:\"large language models\" OR abs:LLM OR abs:LLMs) AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:hospital)"
       },
       "priors": {
         "data_access": 3,
@@ -186,7 +188,8 @@
       "queries": {
         "pubmed": "\"algorithmic bias\" OR \"algorithmic fairness\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "fairness AND clinical"
+        "arxiv_datacite": "fairness AND clinical",
+        "arxiv": "(abs:fairness OR abs:\"algorithmic bias\") AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:hospital)"
       },
       "priors": {
         "data_access": 3,
@@ -238,7 +241,8 @@
       "queries": {
         "pubmed": "wearable OR wearables",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "wearable AND (health OR clinical OR patients) AND (learning OR neural)"
+        "arxiv_datacite": "wearable AND (health OR clinical OR patients) AND (learning OR neural)",
+        "arxiv": "(abs:wearable OR abs:wearables) AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:hospital)"
       },
       "priors": {
         "data_access": 3,
@@ -289,7 +293,8 @@
       "status": "active",
       "queries": {
         "pubmed": "\"target trial emulation\"",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:\"target trial emulation\" OR abs:\"target trial\""
       },
       "priors": {
         "data_access": 2,
@@ -340,7 +345,9 @@
       "status": "active",
       "queries": {
         "pubmed": "\"patient readmission\"[MeSH Terms]",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "openalex": "readmission OR readmissions",
+        "arxiv": "abs:readmission OR abs:readmissions"
       },
       "priors": {
         "data_access": 3,
@@ -391,7 +398,8 @@
       "status": "active",
       "queries": {
         "pubmed": "photoplethysmography",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:photoplethysmography OR abs:PPG"
       },
       "priors": {
         "data_access": 3,
@@ -443,7 +451,8 @@
       "queries": {
         "pubmed": "\"ambient scribe\" OR \"ambient documentation\" OR \"ambient AI\" OR \"ambient artificial intelligence\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "(scribe OR \"note generation\") AND clinical"
+        "arxiv_datacite": "(scribe OR \"note generation\") AND clinical",
+        "arxiv": "abs:\"ambient scribe\" OR abs:\"ambient scribes\" OR abs:\"clinical documentation\" OR abs:\"ambient AI\""
       },
       "priors": {
         "data_access": 1,
@@ -495,7 +504,8 @@
       "queries": {
         "pubmed": "\"continuous glucose monitoring\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "\"continuous glucose\" AND (learning OR neural)"
+        "arxiv_datacite": "\"continuous glucose\" AND (learning OR neural)",
+        "arxiv": "abs:\"continuous glucose monitoring\" OR abs:\"continuous glucose monitor\" OR abs:CGM"
       },
       "priors": {
         "data_access": 2,
@@ -546,7 +556,8 @@
       "status": "active",
       "queries": {
         "pubmed": "\"real-world evidence\"",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:\"real-world evidence\" OR abs:\"real world evidence\" OR abs:\"real-world data\""
       },
       "priors": {
         "data_access": 2,
@@ -597,7 +608,8 @@
       "status": "active",
       "queries": {
         "pubmed": "\"model-informed precision dosing\" OR \"precision dosing\"",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:\"precision dosing\" OR abs:\"model-informed precision dosing\" OR abs:\"therapeutic drug monitoring\""
       },
       "priors": {
         "data_access": 2,
@@ -648,7 +660,8 @@
       "status": "active",
       "queries": {
         "pubmed": "\"digital biomarker\" OR \"digital biomarkers\"",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:\"digital biomarker\" OR abs:\"digital biomarkers\""
       },
       "priors": {
         "data_access": 2,
@@ -699,7 +712,9 @@
       "status": "active",
       "queries": {
         "pubmed": "\"hypertension\"[MeSH Terms]",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "openalex": "hypertension OR hypertensive",
+        "arxiv": "abs:hypertension OR abs:\"blood pressure\""
       },
       "priors": {
         "data_access": 3,
@@ -750,7 +765,9 @@
       "status": "active",
       "queries": {
         "pubmed": "\"diabetes mellitus, type 2\"[MeSH Terms]",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "openalex": "\"type 2 diabetes\" OR T2DM OR T2D",
+        "arxiv": "abs:\"type 2 diabetes\" OR abs:T2D"
       },
       "priors": {
         "data_access": 3,
@@ -802,7 +819,9 @@
       "queries": {
         "pubmed": "\"electrocardiography\"[MeSH Terms]",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "ECG AND (learning OR neural)"
+        "arxiv_datacite": "ECG AND (learning OR neural)",
+        "openalex": "electrocardiography OR electrocardiogram OR ECG",
+        "arxiv": "abs:ECG OR abs:electrocardiogram OR abs:electrocardiography"
       },
       "priors": {
         "data_access": 3,
@@ -854,7 +873,8 @@
       "queries": {
         "pubmed": "\"digital phenotyping\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "\"digital phenotyping\" OR \"passive sensing\""
+        "arxiv_datacite": "\"digital phenotyping\" OR \"passive sensing\"",
+        "arxiv": "abs:\"digital phenotyping\""
       },
       "priors": {
         "data_access": 2,
@@ -906,7 +926,8 @@
       "queries": {
         "pubmed": "\"foundation model\" OR \"foundation models\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "EHR AND (\"foundation model\" OR pretraining)"
+        "arxiv_datacite": "EHR AND (\"foundation model\" OR pretraining)",
+        "arxiv": "abs:\"foundation model\" AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:hospital)"
       },
       "priors": {
         "data_access": 1,
@@ -957,7 +978,8 @@
       "status": "active",
       "queries": {
         "pubmed": "metformin",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:metformin"
       },
       "priors": {
         "data_access": 2,
@@ -1008,7 +1030,9 @@
       "status": "active",
       "queries": {
         "pubmed": "\"cognitive dysfunction\"[MeSH Terms]",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "openalex": "\"mild cognitive impairment\" OR \"cognitive impairment\" OR \"cognitive dysfunction\"",
+        "arxiv": "abs:\"mild cognitive impairment\""
       },
       "priors": {
         "data_access": 2,
@@ -1060,7 +1084,8 @@
       "queries": {
         "pubmed": "sepsis",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "sepsis AND (learning OR neural)"
+        "arxiv_datacite": "sepsis AND (learning OR neural)",
+        "arxiv": "abs:sepsis OR abs:septic"
       },
       "priors": {
         "data_access": 3,
@@ -1111,7 +1136,8 @@
       "status": "active",
       "queries": {
         "pubmed": "\"value-based payment\" OR \"value-based care\" OR \"value-based purchasing\"",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "abs:\"value-based care\" OR abs:\"value-based payment\" OR abs:\"accountable care\""
       },
       "priors": {
         "data_access": 2,
@@ -1163,7 +1189,9 @@
       "queries": {
         "pubmed": "\"alzheimer disease\"[MeSH Terms]",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "(dementia OR alzheimer) AND (learning OR neural)"
+        "arxiv_datacite": "(dementia OR alzheimer) AND (learning OR neural)",
+        "openalex": "alzheimer OR alzheimers OR \"alzheimer's\"",
+        "arxiv": "abs:alzheimer OR abs:\"alzheimer's\""
       },
       "priors": {
         "data_access": 2,
@@ -1215,7 +1243,8 @@
       "queries": {
         "pubmed": "pharmacometrics OR \"population pharmacokinetic\" OR \"population pharmacokinetics\" OR \"pharmacokinetic-pharmacodynamic\" OR \"PK/PD\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "pharmacokinetic AND neural"
+        "arxiv_datacite": "pharmacokinetic AND neural",
+        "arxiv": "abs:pharmacokinetic OR abs:pharmacokinetics OR abs:pharmacodynamic OR abs:pharmacometrics"
       },
       "priors": {
         "data_access": 1,
@@ -1267,7 +1296,9 @@
       "queries": {
         "pubmed": "\"radiology\"[MeSH Terms] OR radiology",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "\"medical image\" OR \"medical images\" OR \"medical imaging\""
+        "arxiv_datacite": "\"medical image\" OR \"medical images\" OR \"medical imaging\"",
+        "openalex": "radiology OR radiological",
+        "arxiv": "abs:radiology OR abs:\"chest x-ray\" OR abs:\"medical imaging\""
       },
       "priors": {
         "data_access": 3,
@@ -1318,7 +1349,8 @@
       "status": "active",
       "queries": {
         "pubmed": "\"artificial intelligence\" AND (implementation OR deployment) AND (hospital OR \"health system\")",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "arxiv": "(abs:implementation OR abs:deployment OR abs:adoption) AND (abs:\"clinical AI\" OR abs:\"AI in healthcare\" OR abs:\"healthcare AI\")"
       },
       "priors": {
         "data_access": 1,
@@ -1370,7 +1402,8 @@
       "queries": {
         "pubmed": "\"digital twin\"",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "arxiv_datacite": "\"digital twin\" AND (patient OR patients OR healthcare)"
+        "arxiv_datacite": "\"digital twin\" AND (patient OR patients OR healthcare)",
+        "arxiv": "abs:\"digital twin\" AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:hospital)"
       },
       "priors": {
         "data_access": 1,
@@ -1455,7 +1488,8 @@
       "status": "provisional",
       "queries": {
         "pubmed": "\"postpartum depression\" OR \"perinatal depression\" OR \"pregnancy complications\"[MeSH Terms] OR \"maternal health\"",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")"
+        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
+        "openalex": "\"postpartum depression\" OR \"perinatal depression\" OR \"pregnancy complications\" OR \"maternal health\""
       },
       "priors": {
         "data_access": 2,
