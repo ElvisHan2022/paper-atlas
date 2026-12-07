@@ -18,6 +18,7 @@ def test_medicine_level_has_no_search_but_keeps_the_domain_filter():
     assert "title_and_abstract.search" not in p["filter"]
     assert "primary_topic.domain.id:1|4" in p["filter"]
     assert "publication_year:2010-2026" in p["filter"]
+    assert "type:article|review" in p["filter"]
     term = yearly_counts.params('"blockchain"')["filter"]
     assert term.startswith('title_and_abstract.search:"blockchain",')
 

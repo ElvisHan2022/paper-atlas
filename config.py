@@ -179,6 +179,9 @@ LANDSCAPE_ARXIV_YEARS = (2021, 2025)  # arXiv growth compares these two years
 LANDSCAPE_ARXIV_MIN_PAPERS = 10  # fewer arXiv papers than this in the later year say nothing about growth
 YEARLY_COUNTS_YEARS = (2010, 2026)  # yearly_counts.py window; the last year is partial
 YEARLY_COUNTS_DIR = DATA_DIR / "yearly_counts"
+YEARLY_COUNTS_TYPES = "article|review"  # papers only; OpenAlex added ~800k deposited datasets in 2024-25
+GROWTH_WINDOWS = ((2017, 2021), (2021, 2025))  # equal four-year spans; 2021-25 matches the landscape
+GROWTH_MIN_COUNT = 20  # fewer papers than this in the start year: growth is "new", not a ratio
 BACKTEST_TERMS = LANDSCAPE_SEED_DIR / "backtest_terms.json"  # frozen before any count was seen
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",

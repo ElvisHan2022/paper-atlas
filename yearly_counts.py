@@ -2,7 +2,8 @@
 
     python yearly_counts.py          # writes data/yearly_counts/yearly_counts.csv
 
-Levels, all from OpenAlex in the Life and Health Sciences:
+Levels, all from OpenAlex articles and reviews in the Life and Health Sciences (datasets,
+abstracts and peer-review records are left out: their numbers jump with indexing, not research):
   medicine     every paper, the growth of the literature itself
   ai_medicine  papers using any of the AI terms
   field        each landscape field, all papers and AI papers
@@ -28,7 +29,8 @@ def params(terms=None, years=config.YEARLY_COUNTS_YEARS):
     """OpenAlex group-by-year filter; no terms counts every paper in the domains."""
     parts = [f"title_and_abstract.search:{terms}"] if terms else []
     parts += [f"publication_year:{years[0]}-{years[1]}",
-              f"primary_topic.domain.id:{config.LANDSCAPE_OPENALEX_DOMAINS}"]
+              f"primary_topic.domain.id:{config.LANDSCAPE_OPENALEX_DOMAINS}",
+              f"type:{config.YEARLY_COUNTS_TYPES}"]
     p = {"filter": ",".join(parts), "group_by": "publication_year"}
     if os.getenv("OPENALEX_EMAIL"):
         p["mailto"] = os.getenv("OPENALEX_EMAIL")
