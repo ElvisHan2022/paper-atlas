@@ -177,6 +177,9 @@ LANDSCAPE_COUNTS_MAX_AGE_DAYS = 7  # refresh_counts.py refetches cached counts o
 LANDSCAPE_OPENALEX_DOMAINS = "1|4"
 LANDSCAPE_ARXIV_YEARS = (2021, 2025)  # arXiv growth compares these two years
 LANDSCAPE_ARXIV_MIN_PAPERS = 10  # fewer arXiv papers than this in the later year say nothing about growth
+YEARLY_COUNTS_YEARS = (2010, 2026)  # yearly_counts.py window; the last year is partial
+YEARLY_COUNTS_DIR = DATA_DIR / "yearly_counts"
+BACKTEST_TERMS = LANDSCAPE_SEED_DIR / "backtest_terms.json"  # frozen before any count was seen
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",
                       "large language model", "neural network"]
