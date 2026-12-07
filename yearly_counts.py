@@ -1,6 +1,7 @@
 """Yearly paper counts from 2010 at every level we compare growth against.
 
-    python yearly_counts.py          # writes data/yearly_counts/yearly_counts.csv
+    python yearly_counts.py          # writes data/yearly_counts/yearly_counts.csv, then growth,
+                                     # shapes (logging any change) and the backtest report
 
 Levels, all from OpenAlex articles and reviews in the Life and Health Sciences (datasets,
 abstracts and peer-review records are left out: their numbers jump with indexing, not research):
@@ -9,18 +10,22 @@ abstracts and peer-review records are left out: their numbers jump with indexing
   field        each landscape field, all papers and AI papers
   term         each backtest term, fixed in landscape/backtest_terms.json before counting
 
-Counts only: comparing each level's growth with the level above it is the next step. The
-last year is partial, so it is marked and never compared with full years.
+The last year is partial, so it is marked and never compared with full years. Run on a schedule
+(weekly or monthly): every run re-reads the whole history, so a term turning from s-curve to
+absorbed or fad shows up in shape_history.csv the first time the counts show it.
 """
 import csv
 import json
 import os
 from datetime import date
 
+import backtest_report
+import baseline_growth
 import config
 import fetch
 import refresh_counts
 import sources
+import trend_shapes
 
 FIELDS = ["level", "id", "label", "kind", "year", "count", "partial_year", "query"]
 
@@ -95,6 +100,11 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(f"Wrote {len(rows)} rows to {out}" + (f"; failed: {', '.join(failed)}" if failed else ""))
+    if failed:
+        return   # shapes from a partial set would log false changes
+    baseline_growth.main()
+    trend_shapes.main()
+    backtest_report.main()
 
 
 if __name__ == "__main__":

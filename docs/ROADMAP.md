@@ -172,3 +172,35 @@ Written from general knowledge to show the format; the real tab cites the papers
 | **Landscape documents** (labs, programs, job postings, advisor notes) | Context for "where can I contribute"; stored as distilled notes, not originals (the repo is public) | As available |
 | **Network allowlist for the Claude Code environment** (PubMed, OpenAlex, Europe PMC, Semantic Scholar, arXiv, ClinicalTrials.gov, Hugging Face) | Lets changes be tested against real APIs instead of fixtures | 5 min, once |
 | **One exported run** (`outputs/runs/<run>.json`; contains no key) | Debugging against real output | When something looks wrong |
+
+## 8. Research landscape over time, and the public map
+
+Built so far (`yearly_counts.py` runs the chain): yearly counts 2010 on for all of medicine, AI
+in medicine, every field and 38 frozen backtest terms; growth against each baseline
+(`baseline_growth.py`); trend shapes, re-read on every refresh with changes logged
+(`trend_shapes.py`, so absorption and fading are caught as they happen); a backtest against the
+frozen expectations (`backtest_report.py`). First backtest: 20 of 38 shapes, 21 of 33 take-off
+years within one year.
+
+Known weaknesses of the shape rules, for a logged revision (never a silent one):
+- "Doubled within four years" calls slow terms s-curves when they started from a small base
+  (precision medicine, real-world evidence, value-based care, prior authorization).
+- Terms under three years old are "emerging" whatever they will become (LLM, ChatGPT,
+  generative AI, foundation model all scored as misses for this reason).
+- Event terms still falling read as fads until they settle (COVID-19, mRNA vaccine); Zika sits on
+  the fad/plateau line and flips between them.
+- Paper counts may simply not show absorption yet (big data, IoT, BERT).
+
+Planned tabs for the public map, kept separate first and combined later:
+- **Academia**: the 2x2 map and the counts above, journals and preprint servers as sources.
+- **Media**: free sources first. Health trade press by RSS (STAT, Fierce, MobiHealthNews,
+  Endpoints, Rock Health); general news through official APIs (NYT Article Search) and GDELT,
+  never scraping; incubators and VC funds (YC directory, a16z and a16z speedrun, Accel,
+  Lightspeed: portfolio pages, thesis posts and requests for startups saved with their dates);
+  funding rounds from SEC Form D on EDGAR. Crunchbase and PitchBook optional and paid; no LinkedIn
+  scraping. Each source labelled with what it can't see.
+- **Methodology**: how every number is made, in plain language: baselines and excess growth,
+  whitespace (and why it can mean "limited" as well as "ripe"), the opportunity weights and
+  that they are hand-chosen, the shape rules, the backtest and its misses, known noise
+  (misdated records, indexing changes such as the 2024-25 dataset jump).
+- **Timing** (later): whether papers lead funding rounds and announcements, and by how much.
