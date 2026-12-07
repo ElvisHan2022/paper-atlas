@@ -9,3 +9,4 @@ landscape/private/
 landscape/field_scores.*
 outputs/landscape*
 outputs/exports/
+outputs/public/

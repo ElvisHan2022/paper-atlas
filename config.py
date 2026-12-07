@@ -193,6 +193,7 @@ SHAPE_SETTLED = 1.3        # last three years' share within this ratio of each o
 SHAPE_FAD_FLOOR = 0.25     # fell below this fraction of peak share: a fad, not a plateau
 BACKTEST_RISE_TOLERANCE = 1  # detected take-off within this many years of the expected one
 BACKTEST_TERMS = LANDSCAPE_SEED_DIR / "backtest_terms.json"  # frozen before any count was seen
+PUBLIC_EXPORT_DIR = ROOT / "outputs" / "public"  # public_export.py default; Tidemark takes it from here
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",
                       "large language model", "neural network"]

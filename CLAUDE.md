@@ -26,6 +26,8 @@ Python 3.11, conda env `atlas`, Windows-first (use `pathlib`, no shell-specific 
 - `landscape.py` field map updated by every run (`landscape_report.py`, `refresh_counts.py`);
   tracked seed in `landscape/`, live copy in `data/landscape/`, personal lens and fit in the
   gitignored `landscape/private/`. Runs never edit priors; they only write to the review queue
+- `yearly_counts.py` → `baseline_growth.py`, `trend_shapes.py`, `backtest_report.py` the counts
+  over time; `public_export.py` copies only their public columns into Tidemark's `data/`
 - Data (gitignored): `data/atlas.db`, `cache/` (HTTP + LLM answers), `outputs/runs/`
 - `docs/ROADMAP.md` red flags, planned work and build order; read it before larger changes
 
