@@ -193,6 +193,13 @@ SHAPE_SETTLED = 1.3        # last three years' share within this ratio of each o
 SHAPE_FAD_FLOOR = 0.25     # fell below this fraction of peak share: a fad, not a plateau
 BACKTEST_RISE_TOLERANCE = 1  # detected take-off within this many years of the expected one
 BACKTEST_TERMS = LANDSCAPE_SEED_DIR / "backtest_terms.json"  # frozen before any count was seen
+# Data-picked topics (topic_scan.py): every OpenAlex topic in the Life and Health Sciences is
+# ranked by growth against the same baseline, so the map's "hot" picks come from the data, not
+# from hand-chosen queries. The hand-chosen fields stay as a labelled watchlist.
+TOPIC_SCAN_MIN_PAPERS = 200   # papers in the window's last year to be ranked at all
+TOPIC_SCAN_PICKS = 20         # top topics by growth, and again by AI growth, given yearly counts
+TOPIC_SCAN_MAX_PAGES = 60     # safety stop for group_by paging (200 topics a page)
+TERM_LOG = LANDSCAPE_SEED_DIR / "term_log.csv"   # every hand addition to what is counted, with its reason
 PUBLIC_EXPORT_DIR = ROOT / "outputs" / "public"  # public_export.py default; Tidemark takes it from here
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",

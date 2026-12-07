@@ -13,6 +13,7 @@ import baseline_growth  # noqa: E402
 import config  # noqa: E402
 import landscape  # noqa: E402
 import public_export  # noqa: E402
+import topic_scan  # noqa: E402
 import trend_shapes  # noqa: E402
 import yearly_counts  # noqa: E402
 
@@ -22,6 +23,7 @@ TODAY = date(2026, 12, 7)
 def fake_counts(tmp_path, monkeypatch):
     """yearly_counts.csv for every job in the real plan, then growth and shapes from it."""
     monkeypatch.setattr(config, "YEARLY_COUNTS_DIR", tmp_path)
+    fake_topics(tmp_path)
     rows = []
     for i, (level, id_, label, kind, query) in enumerate(yearly_counts.plan()):
         scale = 1_000_000 if level == "medicine" else 50_000 if level == "ai_medicine" else 50 + i
@@ -33,6 +35,21 @@ def fake_counts(tmp_path, monkeypatch):
         writer.writerows(rows)
     baseline_growth.main()
     trend_shapes.main()
+
+
+def fake_topics(path):
+    """topics.csv, topic_picks.json and topic_log.csv as a topic scan would leave them."""
+    start = {f"T{i}": (f"topic {i}", 1000) for i in range(10)}
+    end = {f"T{i}": (f"topic {i}", 1000 + 100 * i) for i in range(10)}
+    rows = topic_scan.rank_topics(start, end, start, end, {"medicine": (1, 1),
+                                  "ai_medicine": (1, 1)}, picks=2)
+    with open(path / "topics.csv", "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=topic_scan.TOPIC_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    picks = topic_scan.picks_of(rows)
+    (path / "topic_picks.json").write_text(json.dumps({"picks": picks}), encoding="utf-8")
+    topic_scan.log_pick_changes({}, picks, path / "topic_log.csv", (2021, 2025), TODAY)
 
 
 def seed_doc():

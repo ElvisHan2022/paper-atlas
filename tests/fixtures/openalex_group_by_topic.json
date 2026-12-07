@@ -1,0 +1,10 @@
+{
+  "meta": {"count": 1234567, "db_response_time_ms": 88, "page": null, "per_page": 200,
+           "next_cursor": "IlsxNzAwMDAwMDAwMDAwXSI=", "groups_count": 3},
+  "results": [],
+  "group_by": [
+    {"key": "https://openalex.org/T10001", "key_display_name": "Tectonic and geochronological evolution of orogens", "count": 9},
+    {"key": "https://openalex.org/T10017", "key_display_name": "Machine Learning in Healthcare", "count": 41250},
+    {"key": "https://openalex.org/T10862", "key_display_name": "AI in cancer detection", "count": 18904}
+  ]
+}
