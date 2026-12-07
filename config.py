@@ -198,6 +198,10 @@ BACKTEST_TERMS = LANDSCAPE_SEED_DIR / "backtest_terms.json"  # frozen before any
 # from hand-chosen queries. The hand-chosen fields stay as a labelled watchlist.
 TOPIC_SCAN_MIN_PAPERS = 200   # papers in the window's last year to be ranked at all
 TOPIC_SCAN_PICKS = 20         # top topics by growth, and again by AI growth, given yearly counts
+# OpenAlex fields left out of the topic ranking: the Life Sciences domain also holds farming,
+# forestry, plant and animal ecology (first scan, 2026-12-07: "Smart Agriculture and AI", "Study
+# of Mite Species" and "Agroforestry" ranked in the top 10). Baselines are unchanged.
+TOPIC_SCAN_EXCLUDE_FIELDS = ["Agricultural and Biological Sciences"]
 TOPIC_SCAN_MAX_PAGES = 60     # safety stop for group_by paging (200 topics a page)
 TERM_LOG = LANDSCAPE_SEED_DIR / "term_log.csv"   # every hand addition to what is counted, with its reason
 PUBLIC_EXPORT_DIR = ROOT / "outputs" / "public"  # public_export.py default; Tidemark takes it from here

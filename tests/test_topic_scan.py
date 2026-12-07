@@ -87,3 +87,11 @@ def test_hand_log_records_every_watchlist_field_and_backtest_term():
     assert active <= {r["id"] for r in log if r["list"] == "watchlist"}
     terms = json.loads(config.BACKTEST_TERMS.read_text())["terms"]
     assert {t["id"] for t in terms} <= {r["id"] for r in log if r["list"] == "backtest"}
+
+
+def test_farming_and_ecology_topics_are_left_out():
+    start, end, ai0, ai1 = made_up()
+    meta = {"T29": ("Agronomy and Crop Science", "Agricultural and Biological Sciences"),
+            "T28": ("Health Informatics", "Medicine")}
+    ids = {r["id"] for r in topic_scan.rank_topics(start, end, ai0, ai1, TOTALS, meta, picks=5)}
+    assert "T29" not in ids and "T28" in ids

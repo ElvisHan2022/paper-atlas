@@ -11,7 +11,8 @@ come from the data. The hand-chosen fields stay, labelled as a watchlist.
 Same rules as the rest of the chain: articles and reviews in the Life and Health Sciences,
 growth over the last GROWTH_WINDOWS window divided by the growth of all of medicine (all papers)
 or of AI in medicine (AI papers). Each topic is counted by its primary topic, so a paper is
-counted once. Topics need TOPIC_SCAN_MIN_PAPERS papers in the last year to be ranked, and
+counted once. Fields in TOPIC_SCAN_EXCLUDE_FIELDS (farming and ecology, which OpenAlex files
+under Life Sciences) are left out of the ranking. Topics need TOPIC_SCAN_MIN_PAPERS papers in the last year to be ranked, and
 GROWTH_MIN_COUNT in the first year to get a ratio ("new" otherwise, as in growth.csv).
 
 The top TOPIC_SCAN_PICKS by growth and by AI growth become data-picked topics: yearly_counts.py
@@ -121,7 +122,8 @@ def pct(values):
 
 
 def rank_topics(start, end, ai_start, ai_end, totals, meta=None,
-                min_papers=config.TOPIC_SCAN_MIN_PAPERS, picks=config.TOPIC_SCAN_PICKS):
+                min_papers=config.TOPIC_SCAN_MIN_PAPERS, picks=config.TOPIC_SCAN_PICKS,
+                exclude=tuple(config.TOPIC_SCAN_EXCLUDE_FIELDS)):
     """One row per eligible topic, with growth against the baselines, ranks and the picks.
 
     start/end/ai_start/ai_end: {topic id: (name, count)}; totals: baseline papers per year as
@@ -129,7 +131,7 @@ def rank_topics(start, end, ai_start, ai_end, totals, meta=None,
     meta = meta or {}
     rows = {}
     for tid, (name, n1) in end.items():
-        if n1 < min_papers:
+        if n1 < min_papers or meta.get(tid, ("", ""))[1] in exclude:
             continue
         n0 = start.get(tid, (name, 0))[1]
         a0, a1 = ai_start.get(tid, (name, 0))[1], ai_end.get(tid, (name, 0))[1]

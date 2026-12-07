@@ -259,6 +259,7 @@ def meta(files, series, doc, today=None):
         "backtest": {"rise_tolerance": config.BACKTEST_RISE_TOLERANCE},
         "topics": {"min_papers": config.TOPIC_SCAN_MIN_PAPERS,
                    "picks": config.TOPIC_SCAN_PICKS,
+                   "exclude_fields": config.TOPIC_SCAN_EXCLUDE_FIELDS,
                    "window": list(config.GROWTH_WINDOWS[-1])},
         "map": {"opportunity_weights": doc["meta"]["weights"]["opportunity"],
                 "counts_source": doc["meta"].get("counts_source")},

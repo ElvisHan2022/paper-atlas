@@ -189,7 +189,10 @@ contested" region reflect whoever chose them): `topic_scan.py` ranks every OpenA
 Life and Health Sciences (about 4,500, counted by primary topic) by growth over the last window
 against all of medicine, and AI growth against AI in medicine. The top `TOPIC_SCAN_PICKS` by each
 become data-picked topics with yearly counts and shapes; entries and exits are logged in
-`topic_log.csv`. The 26 hand-chosen fields stay as a labelled watchlist, and every hand addition
+`topic_log.csv`. The first scan (2026-12-07) put farming and ecology topics in the top ten,
+because OpenAlex files them under Life Sciences, so the ranking leaves out the field
+"Agricultural and Biological Sciences" (`TOPIC_SCAN_EXCLUDE_FIELDS`); baselines are unchanged.
+The 26 hand-chosen fields stay as a labelled watchlist, and every hand addition
 (watchlist, backtest, visitor suggestions accepted from Tidemark's GitHub issue form) goes in
 `landscape/term_log.csv` with a date and reason. Visitors can also run their own term on
 Tidemark, straight from their browser to OpenAlex, kept apart from the map.
