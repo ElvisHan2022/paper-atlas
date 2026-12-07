@@ -180,7 +180,9 @@ in medicine, every field and 38 frozen backtest terms; growth against each basel
 (`baseline_growth.py`); trend shapes, re-read on every refresh with changes logged
 (`trend_shapes.py`, so absorption and fading are caught as they happen); a backtest against the
 frozen expectations (`backtest_report.py`). First backtest: 20 of 38 shapes, 21 of 33 take-off
-years within one year.
+years within one year. `public_export.py` copies the public numbers (counts, growth, shapes and
+their history, backtest, the map's count-based metrics) into Tidemark's `data/`, from an
+allowlist of columns, with the schema written beside them.
 
 Known weaknesses of the shape rules, for a logged revision (never a silent one):
 - "Doubled within four years" calls slow terms s-curves when they started from a small base

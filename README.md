@@ -114,7 +114,13 @@ is in `landscape/CONTEXT.md` and `docs/LANDSCAPE_SPEC.md`.
 python landscape.py --rescore-only           # rescore and redraw the map
 python refresh_counts.py                     # fresh OpenAlex and arXiv counts for every field
 python run_all.py --topic "..." --no-landscape  # a command-line run that leaves the map alone
+python yearly_counts.py                      # yearly counts 2010 on, growth, shapes, backtest
+python public_export.py --out ../tidemark-health/data  # the public numbers only, for Tidemark
 ```
+
+`public_export.py` writes each file from an allowlist of columns and refuses to run if a
+column name looks personal, so fit, entry scores, priors and signals never leave this repo.
+It writes a `README.md` beside the data that documents every column.
 
 The map is at `outputs/landscape.md` (ranked table) and `outputs/landscape.html` (crowding
 against momentum). Changes are logged in `outputs/landscape_changes.md`.
