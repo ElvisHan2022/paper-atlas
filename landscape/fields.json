@@ -817,10 +817,10 @@
       "label": "ECG AI",
       "status": "active",
       "queries": {
-        "pubmed": "\"electrocardiography\"[MeSH Terms]",
+        "pubmed": "\"electrocardiography\"[MeSH Terms] OR waveform[tiab] OR waveforms[tiab]",
         "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
         "arxiv_datacite": "ECG AND (learning OR neural)",
-        "openalex": "electrocardiography OR electrocardiogram OR ECG",
+        "openalex": "electrocardiography OR electrocardiogram OR ECG OR waveform",
         "arxiv": "abs:ECG OR abs:electrocardiogram OR abs:electrocardiography"
       },
       "priors": {
