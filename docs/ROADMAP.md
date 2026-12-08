@@ -197,6 +197,12 @@ The 26 hand-chosen fields stay as a labelled watchlist, and every hand addition
 `landscape/term_log.csv` with a date and reason. Visitors can also run their own term on
 Tidemark, straight from their browser to OpenAlex, kept apart from the map.
 
+Absorption checks (added 2026-12-08, `landscape/absorption_checks.json`): pairs of an old word
+and the new word that may be replacing it, counted every year like everything else. First pair,
+from the owner: "waveform" may be absorbing ECG/EKG, so heart waveform papers that never say ECG,
+EKG or electrocardiogram are counted beside papers that do. The pattern to look for is the old
+word reading "absorbed" while the new one rises. Add a pair only with a logged reason.
+
 OpenAlex needs a free API key since 13 Feb 2026 (keyless use has a small per-IP daily budget;
 search filters cost ten times a plain list). Put `OPENALEX_API_KEY` in `.env`; never commit it.
 

@@ -867,21 +867,6 @@
       ]
     },
     {
-      "id": "waveform_ai",
-      "label": "Waveform AI",
-      "status": "provisional",
-      "queries": {
-        "pubmed": "waveform[tiab] OR waveforms[tiab]",
-        "pubmed_ai_suffix": "(\"machine learning\" OR \"deep learning\" OR \"artificial intelligence\" OR \"large language model\" OR \"neural network\")",
-        "openalex": "waveform OR waveforms",
-        "arxiv": "(abs:waveform OR abs:waveforms) AND (abs:clinical OR abs:medical OR abs:health OR abs:patient OR abs:patients OR abs:physiological)"
-      },
-      "priors": null,
-      "quadrant": null,
-      "metrics": {},
-      "history": []
-    },
-    {
       "id": "digital_phenotyping",
       "label": "Digital phenotyping",
       "status": "active",

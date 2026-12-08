@@ -1,0 +1,19 @@
+{
+  "why": "Pairs of counts that test whether a word is being absorbed: the practice continues under a new word while the old one fades. Each pair is chosen by hand, logged in term_log.csv, and read with the same shape rules as everything else; an absorbed old word plus a rising new one is the pattern to look for.",
+  "checks": [
+    {
+      "id": "ecg_words",
+      "pair": "ecg",
+      "role": "old word",
+      "label": "ECG, EKG or electrocardiogram",
+      "query": "electrocardiogram OR electrocardiography OR electrocardiograph OR ECG OR EKG"
+    },
+    {
+      "id": "cardiac_waveform",
+      "pair": "ecg",
+      "role": "new word",
+      "label": "Heart waveform papers that never say ECG",
+      "query": "(waveform OR waveforms) AND (cardiac OR heart OR arrhythmia OR \"atrial fibrillation\") NOT (electrocardiogram OR electrocardiography OR electrocardiograph OR ECG OR EKG)"
+    }
+  ]
+}

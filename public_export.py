@@ -35,8 +35,9 @@ SCHEMA = {
         "Papers per publication year, 2010 on, at every level growth is compared against. "
         "OpenAlex articles and reviews in the Life and Health Sciences only.", [
             ("level", "medicine (every paper), ai_medicine (papers using any AI term), field "
-                      "(a hand-picked watchlist field), term (a backtest term) or topic (an "
-                      "OpenAlex topic picked by the data, see topics.csv)"),
+                      "(a hand-picked watchlist field), term (a backtest term), check (one side of an "
+                      "absorption check: an old word or the new word that may replace it) or "
+                      "topic (an OpenAlex topic picked by the data, see topics.csv)"),
             ("id", "stable identifier within its level"),
             ("label", "human-readable name"),
             ("kind", "all = every matching paper; ai = only those that also use an AI term"),
@@ -155,13 +156,17 @@ SCHEMA = {
         "the data-picked list (logged by topic_scan.py). Appended, never rewritten.", [
             ("date", "when it was added, changed or removed"),
             ("list", "watchlist (chosen by hand), backtest (chosen by hand to test the rules), "
-                     "data-picked (chosen by rank) or suggested (proposed by a visitor)"),
+                     "absorption-check (an old word and its possible replacement, chosen by "
+                     "hand), data-picked (chosen by rank) or suggested (proposed by a visitor)"),
             ("id", "as in yearly_counts.csv"),
             ("label", "human-readable name"),
             ("action", "added, changed or removed"),
             ("reason", "why, in plain words"),
             ("source", "hand, topic_scan.py, or the link to the public suggestion"),
         ]),
+    "absorption_checks.json": (
+        "Pairs of counts that test whether a word is being absorbed by another, copied as is "
+        "from paper-atlas's landscape/absorption_checks.json.", []),
     "backtest_terms.json": (
         "The frozen expectations, with the reason they were frozen and any logged amendments, "
         "copied as is from paper-atlas's landscape/backtest_terms.json.", []),
@@ -329,10 +334,12 @@ def build(src_dir=None, doc=None, today=None):
     }
     tables = {k: v for k, v in tables.items() if v}
     terms = json.loads(config.BACKTEST_TERMS.read_text(encoding="utf-8"))
-    files = list(tables) + ["backtest_terms.json", "meta.json"]
+    checks = json.loads(config.ABSORPTION_CHECKS.read_text(encoding="utf-8"))
+    files = list(tables) + ["absorption_checks.json", "backtest_terms.json", "meta.json"]
     info = meta(files, series, doc, today)
-    check_private(tables, {"terms": terms, "meta": info})
-    return {**tables, "backtest_terms.json": terms, "meta.json": info}
+    check_private(tables, {"terms": terms, "checks": checks, "meta": info})
+    return {**tables, "absorption_checks.json": checks, "backtest_terms.json": terms,
+            "meta.json": info}
 
 
 def write(out, export):
