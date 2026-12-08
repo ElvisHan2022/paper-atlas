@@ -41,7 +41,7 @@ def baseline_of(level, kind, group=None):
     """The level a count is compared with, or None for medicine itself."""
     if level == "medicine":
         return None
-    if (level in ("field", "topic") and kind == "ai") or (level == "term" and group == "AI methods"):
+    if (level in ("field", "topic", "check") and kind == "ai") or (level == "term" and group == "AI methods"):
         return ("ai_medicine", "ai_medicine", "all")
     return ("medicine", "medicine", "all")
 

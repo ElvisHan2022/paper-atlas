@@ -203,6 +203,7 @@ TOPIC_SCAN_PICKS = 20         # top topics by growth, and again by AI growth, gi
 # of Mite Species" and "Agroforestry" ranked in the top 10). Baselines are unchanged.
 TOPIC_SCAN_EXCLUDE_FIELDS = ["Agricultural and Biological Sciences"]
 TOPIC_SCAN_MAX_PAGES = 60     # safety stop for group_by paging (200 topics a page)
+ABSORPTION_CHECKS = LANDSCAPE_SEED_DIR / "absorption_checks.json"  # old word vs new word pairs
 TERM_LOG = LANDSCAPE_SEED_DIR / "term_log.csv"   # every hand addition to what is counted, with its reason
 PUBLIC_EXPORT_DIR = ROOT / "outputs" / "public"  # public_export.py default; Tidemark takes it from here
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".

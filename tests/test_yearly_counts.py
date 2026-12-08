@@ -37,9 +37,26 @@ def test_plan_covers_every_level_and_every_frozen_term(monkeypatch):
     monkeypatch.setattr(yearly_counts, "topic_picks", lambda: {})
     jobs = yearly_counts.plan()
     levels = {j[0] for j in jobs}
-    assert levels == {"medicine", "ai_medicine", "field", "term"}
+    assert levels == {"medicine", "ai_medicine", "field", "term", "check"}
     terms = json.loads(config.BACKTEST_TERMS.read_text())["terms"]
     assert sum(1 for j in jobs if j[0] == "term") == len(terms)
     fields = [j for j in jobs if j[0] == "field"]
     assert len(fields) % 2 == 0 and all(" AND (" in j[4] for j in fields if j[3] == "ai")
     assert all("," not in (j[4] or "") for j in jobs)   # a comma would start a new OpenAlex filter
+
+
+def test_absorption_checks_are_counted_in_pairs_and_logged():
+    import csv
+    checks = json.loads(config.ABSORPTION_CHECKS.read_text())["checks"]
+    pairs = {}
+    for c in checks:
+        pairs.setdefault(c["pair"], set()).add(c["role"])
+    assert all(roles == {"old word", "new word"} for roles in pairs.values())
+    jobs = [j for j in yearly_counts.plan() if j[0] == "check"]
+    assert len(jobs) == 2 * len(checks)
+    new = next(c for c in checks if c["id"] == "cardiac_waveform")
+    assert " NOT (" in new["query"] and "," not in new["query"]   # never counts a paper saying ECG
+    assert yearly_counts.params(new["query"])["filter"].startswith("title_and_abstract.search:(waveform")
+    with open(config.TERM_LOG, encoding="utf-8") as f:
+        logged = {r["id"] for r in csv.DictReader(f) if r["list"] == "absorption-check"}
+    assert {c["id"] for c in checks} <= logged

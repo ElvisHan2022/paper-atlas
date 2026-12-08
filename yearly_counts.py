@@ -10,6 +10,8 @@ abstracts and peer-review records are left out: their numbers jump with indexing
   ai_medicine  papers using any of the AI terms
   field        each landscape field, all papers and AI papers
   term         each backtest term, fixed in landscape/backtest_terms.json before counting
+  check        each absorption check (landscape/absorption_checks.json): an old word and the
+                 new word that may be replacing it, all papers and AI papers
   topic        each data-picked OpenAlex topic (topic_scan.py), counted by primary topic
                  rather than by a phrase, all papers and AI papers
 
@@ -96,6 +98,10 @@ def plan():
                  ("field", f["id"], f["label"], "ai", with_ai(q))]
     terms = json.loads(config.BACKTEST_TERMS.read_text(encoding="utf-8"))["terms"]
     jobs += [("term", t["id"], t["query"].replace('"', ""), "all", t["query"]) for t in terms]
+    checks = json.loads(config.ABSORPTION_CHECKS.read_text(encoding="utf-8"))["checks"]
+    for c in checks:
+        jobs += [("check", c["id"], c["label"], "all", c["query"]),
+                 ("check", c["id"], c["label"], "ai", with_ai(c["query"]))]
     for tid, p in topic_picks().items():
         q = f"primary_topic.id:{tid}"
         jobs += [("topic", tid, p["label"], "all", q), ("topic", tid, p["label"], "ai", with_ai(q))]
