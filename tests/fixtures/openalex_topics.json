@@ -1,0 +1,11 @@
+{
+  "meta": {"count": 2, "db_response_time_ms": 12, "page": null, "per_page": 200, "next_cursor": null},
+  "results": [
+    {"id": "https://openalex.org/T10017", "display_name": "Machine Learning in Healthcare",
+     "subfield": {"id": "https://openalex.org/subfields/2718", "display_name": "Health Informatics"},
+     "field": {"id": "https://openalex.org/fields/27", "display_name": "Medicine"}},
+    {"id": "https://openalex.org/T10862", "display_name": "AI in cancer detection",
+     "subfield": {"id": "https://openalex.org/subfields/2741", "display_name": "Radiology, Nuclear Medicine and Imaging"},
+     "field": {"id": "https://openalex.org/fields/27", "display_name": "Medicine"}}
+  ]
+}

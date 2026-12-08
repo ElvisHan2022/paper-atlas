@@ -184,6 +184,27 @@ years within one year. `public_export.py` copies the public numbers (counts, gro
 their history, backtest, the map's count-based metrics) into Tidemark's `data/`, from an
 allowlist of columns, with the schema written beside them.
 
+Who picks what is counted (added 2026-12-07, because hand-picked fields made the "hot and
+contested" region reflect whoever chose them): `topic_scan.py` ranks every OpenAlex topic in the
+Life and Health Sciences (about 4,500, counted by primary topic) by growth over the last window
+against all of medicine, and AI growth against AI in medicine. The top `TOPIC_SCAN_PICKS` by each
+become data-picked topics with yearly counts and shapes; entries and exits are logged in
+`topic_log.csv`. The first scan (2026-12-07) put farming and ecology topics in the top ten,
+because OpenAlex files them under Life Sciences, so the ranking leaves out the field
+"Agricultural and Biological Sciences" (`TOPIC_SCAN_EXCLUDE_FIELDS`); baselines are unchanged.
+The 26 hand-chosen fields stay as a labelled watchlist, and every hand addition
+(watchlist, backtest, visitor suggestions accepted from Tidemark's GitHub issue form) goes in
+`landscape/term_log.csv` with a date and reason. Visitors can also run their own term on
+Tidemark, straight from their browser to OpenAlex, kept apart from the map.
+
+OpenAlex needs a free API key since 13 Feb 2026 (keyless use has a small per-IP daily budget;
+search filters cost ten times a plain list). Put `OPENALEX_API_KEY` in `.env`; never commit it.
+
+Next source: Paperclip, beside OpenAlex rather than instead of it. Candidate uses: an absorption
+test (a word gone from abstracts but still in methods sections) and a second counter to
+cross-check OpenAlex. Its terms decide whether derived numbers can be published under CC BY; the
+free tier is small (about 30 searches a day). Check the terms and ask before using any key.
+
 Known weaknesses of the shape rules, for a logged revision (never a silent one):
 - "Doubled within four years" calls slow terms s-curves when they started from a small base
   (precision medicine, real-world evidence, value-based care, prior authorization).

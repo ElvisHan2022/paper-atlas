@@ -33,7 +33,8 @@ def test_rows_zero_fill_the_window_and_mark_the_partial_year():
     assert [r["partial_year"] for r in rows][-2:] == [False, True]   # 2025 full, 2026 partial
 
 
-def test_plan_covers_every_level_and_every_frozen_term():
+def test_plan_covers_every_level_and_every_frozen_term(monkeypatch):
+    monkeypatch.setattr(yearly_counts, "topic_picks", lambda: {})
     jobs = yearly_counts.plan()
     levels = {j[0] for j in jobs}
     assert levels == {"medicine", "ai_medicine", "field", "term"}

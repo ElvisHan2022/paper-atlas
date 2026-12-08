@@ -6,8 +6,9 @@ More papers are published every year, so raw growth mostly measures the tide. Ex
 divides a count's growth by its baseline's growth over the same years: 1.0 means it only
 kept pace, 2.0 means it grew twice as fast as the level it belongs to, 0.5 half as fast.
 
-Baselines: medicine is the tide; AI in medicine, every field and every non-AI term are
-measured against medicine; AI papers in a field and AI-method terms against AI in medicine.
+Baselines: medicine is the tide; AI in medicine, every field, topic and non-AI term are
+measured against medicine; AI papers in a field or topic and AI-method terms against AI in
+medicine.
 """
 import csv
 import json
@@ -40,7 +41,7 @@ def baseline_of(level, kind, group=None):
     """The level a count is compared with, or None for medicine itself."""
     if level == "medicine":
         return None
-    if (level == "field" and kind == "ai") or (level == "term" and group == "AI methods"):
+    if (level in ("field", "topic") and kind == "ai") or (level == "term" and group == "AI methods"):
         return ("ai_medicine", "ai_medicine", "all")
     return ("medicine", "medicine", "all")
 

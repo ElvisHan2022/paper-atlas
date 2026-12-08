@@ -35,7 +35,8 @@ SCHEMA = {
         "Papers per publication year, 2010 on, at every level growth is compared against. "
         "OpenAlex articles and reviews in the Life and Health Sciences only.", [
             ("level", "medicine (every paper), ai_medicine (papers using any AI term), field "
-                      "(a landscape field) or term (a backtest term)"),
+                      "(a hand-picked watchlist field), term (a backtest term) or topic (an "
+                      "OpenAlex topic picked by the data, see topics.csv)"),
             ("id", "stable identifier within its level"),
             ("label", "human-readable name"),
             ("kind", "all = every matching paper; ai = only those that also use an AI term"),
@@ -43,7 +44,8 @@ SCHEMA = {
             ("count", "number of papers (0 where OpenAlex found none)"),
             ("partial_year", "True for the current year, which is still filling up; never "
                              "compared with full years"),
-            ("query", "the OpenAlex title-and-abstract search used, empty for all of medicine"),
+            ("query", "the OpenAlex title-and-abstract search used, empty for all of medicine; "
+                      "primary_topic.id:T... for a topic, counted by OpenAlex's own topic label"),
         ]),
     "growth.csv": (
         "Growth of each count over fixed windows, divided by the growth of its baseline. "
@@ -124,6 +126,42 @@ SCHEMA = {
             ("quadrant", "where the field sits on the 2x2 map"),
             ("query", "the PubMed query that defines the field"),
         ]),
+    "topics.csv": (
+        "Every OpenAlex topic in the Life and Health Sciences with enough papers, ranked the same "
+        "way with nobody choosing. Growth is over the last window in meta.json; percentiles are "
+        "among these topics only (0-100).", [
+            ("id", "OpenAlex topic id, e.g. T10001 (https://openalex.org/T10001)"),
+            ("label", "OpenAlex's name for the topic"),
+            ("subfield", "OpenAlex subfield the topic belongs to"),
+            ("field", "OpenAlex field the topic belongs to"),
+            ("n_start", "papers whose primary topic it is, first year of the window"),
+            ("n_end", "the same, last year of the window"),
+            ("growth", "n_end / n_start; empty when n_start is below the minimum count"),
+            ("excess", "growth / growth of all of medicine over the same years"),
+            ("ai_start", "of those papers, the ones using an AI term, first year"),
+            ("ai_end", "the same, last year"),
+            ("ai_growth", "ai_end / ai_start; empty when ai_start is below the minimum count"),
+            ("ai_excess", "ai_growth / growth of all AI in medicine"),
+            ("ai_share_end", "ai_end / n_end"),
+            ("momentum", "percentile of growth and of AI growth, averaged where both exist"),
+            ("crowding", "percentile of ai_end"),
+            ("whitespace", "percentile of papers per AI paper in the last year"),
+            ("quadrant", "where the topic sits on the 2x2 map, by the same rules as the fields"),
+            ("picked", "why it was picked for yearly counts, e.g. '#3 by growth'; empty if not"),
+        ]),
+    "term_log.csv": (
+        "Every addition to what is counted, with its date and reason: hand-picked watchlist "
+        "fields and backtest terms (from landscape/term_log.csv) and topics entering or leaving "
+        "the data-picked list (logged by topic_scan.py). Appended, never rewritten.", [
+            ("date", "when it was added, changed or removed"),
+            ("list", "watchlist (chosen by hand), backtest (chosen by hand to test the rules), "
+                     "data-picked (chosen by rank) or suggested (proposed by a visitor)"),
+            ("id", "as in yearly_counts.csv"),
+            ("label", "human-readable name"),
+            ("action", "added, changed or removed"),
+            ("reason", "why, in plain words"),
+            ("source", "hand, topic_scan.py, or the link to the public suggestion"),
+        ]),
     "backtest_terms.json": (
         "The frozen expectations, with the reason they were frozen and any logged amendments, "
         "copied as is from paper-atlas's landscape/backtest_terms.json.", []),
@@ -180,6 +218,12 @@ def opportunity(m, w):
                  + w["inverse_crowding"] * (100 - m["crowding"]), 2)
 
 
+def term_log(src):
+    """The hand log (tracked) and the data-picked log (written by runs), in date order."""
+    rows = read_csv(config.TERM_LOG) + read_csv(src / "topic_log.csv")
+    return sorted(rows, key=lambda r: r["date"])
+
+
 def backtest_rows(series):
     terms = json.loads(config.BACKTEST_TERMS.read_text(encoding="utf-8"))["terms"]
     return backtest_report.results(series, terms, trend_shapes.last_full_year(series))
@@ -213,6 +257,10 @@ def meta(files, series, doc, today=None):
                    "rise_span": config.SHAPE_RISE_SPAN, "hold": config.SHAPE_HOLD,
                    "settled": config.SHAPE_SETTLED, "fad_floor": config.SHAPE_FAD_FLOOR},
         "backtest": {"rise_tolerance": config.BACKTEST_RISE_TOLERANCE},
+        "topics": {"min_papers": config.TOPIC_SCAN_MIN_PAPERS,
+                   "picks": config.TOPIC_SCAN_PICKS,
+                   "exclude_fields": config.TOPIC_SCAN_EXCLUDE_FIELDS,
+                   "window": list(config.GROWTH_WINDOWS[-1])},
         "map": {"opportunity_weights": doc["meta"]["weights"]["opportunity"],
                 "counts_source": doc["meta"].get("counts_source")},
     }
@@ -276,6 +324,8 @@ def build(src_dir=None, doc=None, today=None):
         "shape_history.csv": pick(read_csv(src / "shape_history.csv"), "shape_history.csv"),
         "backtest.csv": pick(backtest_rows(series), "backtest.csv"),
         "fields.csv": pick(field_rows(doc), "fields.csv"),
+        "topics.csv": pick(read_csv(src / "topics.csv"), "topics.csv"),
+        "term_log.csv": pick(term_log(src), "term_log.csv"),
     }
     tables = {k: v for k, v in tables.items() if v}
     terms = json.loads(config.BACKTEST_TERMS.read_text(encoding="utf-8"))
