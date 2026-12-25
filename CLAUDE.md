@@ -31,6 +31,10 @@ Python 3.11, conda env `atlas`, Windows-first (use `pathlib`, no shell-specific 
   addition goes in `landscape/term_log.csv` with its reason
 - `yearly_counts.py` (runs `topic_scan.py` first) → `baseline_growth.py`, `trend_shapes.py`, `backtest_report.py` the counts
   over time; `public_export.py` copies only their public columns into Tidemark's `data/`
+- `snapshot_scan.py` (reads OpenAlex's public snapshot, about 750 GB streamed; needs pyarrow) →
+  `keyword_map.py` which keywords share papers, for Tidemark's constellation. Hand choices
+  (merged spellings, words left out, group names) live in `landscape/keyword_words.json` with a
+  log; `public_export.py --only-keywords --out ../tidemark-health/data` updates just that part
 - Data (gitignored): `data/atlas.db`, `cache/` (HTTP + LLM answers), `outputs/runs/`
 - `docs/ROADMAP.md` red flags, planned work and build order; read it before larger changes
 

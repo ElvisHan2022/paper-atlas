@@ -164,6 +164,44 @@ SCHEMA = {
             ("reason", "why, in plain words"),
             ("source", "hand, topic_scan.py, or the link to the public suggestion"),
         ]),
+    "keyword_terms.csv": (
+        "The keyword constellation: OpenAlex keywords on the most AI-in-health papers in the last "
+        "full year, plus the fastest growers. Spellings are merged and words that say nothing "
+        "about the subject are left out; every such choice is in keyword_words.json.", [
+            ("id", "stable identifier, used in the page's links"),
+            ("label", "the keyword as shown"),
+            ("group", "group found by community detection on the links; 1 has the most papers"),
+            ("group_label", "a hand-written name for the group"),
+            ("papers", "AI papers with this keyword, last year of the growth window"),
+            ("papers_start", "the same, first year of the growth window"),
+            ("growth", "papers / papers_start; empty when papers_start is below the minimum count"),
+            ("excess", "growth / growth of all AI papers over the same years"),
+            ("rising", "yes = grew at least twice as fast as AI in medicine; new = too few papers "
+                       "at the start to compare"),
+            ("why", "why it is on the map: its rank by papers, or among the fastest growers"),
+            ("by_year", "papers per year, space-separated, for the years in meta.json"),
+        ]),
+    "keyword_links.csv": (
+        "Pairs of keywords that share papers far more often than chance would give. A link means "
+        "'studied together', never 'causes'.", [
+            ("a", "id of one keyword"),
+            ("b", "id of the other"),
+            ("shared", "papers with both, over the link window in meta.json"),
+            ("lift", "shared / the number expected if the two keywords were unrelated"),
+            ("strength", "normalised pointwise mutual information, 0 to 1; ranks the links"),
+            ("by_year", "papers with both per year, space-separated"),
+        ]),
+    "keyword_papers.csv": (
+        "The two most cited papers behind each link, so it can be checked.", [
+            ("a", "as in keyword_links.csv"),
+            ("b", "as in keyword_links.csv"),
+            ("paper", "OpenAlex id (https://openalex.org/W...)"),
+            ("title", "title of the paper"),
+            ("year", "publication year"),
+        ]),
+    "keyword_words.json": (
+        "The hand choices behind the constellation, copied as is from paper-atlas's "
+        "landscape/keyword_words.json: merged spellings, words left out and why, group names.", []),
     "absorption_checks.json": (
         "Pairs of counts that test whether a word is being absorbed by another, copied as is "
         "from paper-atlas's landscape/absorption_checks.json.", []),
@@ -271,6 +309,44 @@ def meta(files, series, doc, today=None):
     }
 
 
+KEYWORD_TABLES = ["keyword_terms.csv", "keyword_links.csv", "keyword_papers.csv"]
+
+
+def keyword_export(src=None):
+    """The constellation's tables, word list and settings; empty when keyword_map.py hasn't run."""
+    src = src or config.KEYWORD_MAP_DIR
+    if not (src / "summary.json").exists():
+        return {}, None
+    summary = json.loads((src / "summary.json").read_text(encoding="utf-8"))
+    tables = {name: pick(read_csv(src / name), name) for name in KEYWORD_TABLES}
+    words = json.loads(config.KEYWORD_MAP_WORDS.read_text(encoding="utf-8"))
+    info = {"snapshot": summary["snapshot"], "papers": summary["papers"],
+            "papers_by_year": summary["by_year"], "ai_growth": round(summary["growth"], 3),
+            "years": list(config.KEYWORD_MAP_SPAN), "window": list(config.KEYWORD_MAP_WINDOW),
+            "growth_window": list(config.GROWTH_WINDOWS[-1]),
+            "terms": config.KEYWORD_MAP_TERMS, "risers": config.KEYWORD_MAP_RISERS,
+            "riser_min": config.KEYWORD_MAP_RISER_MIN, "rising": config.KEYWORD_MAP_RISING,
+            "link_min": config.KEYWORD_MAP_LINK_MIN, "link_lift": config.KEYWORD_MAP_LINK_LIFT,
+            "links_per_term": config.KEYWORD_MAP_LINKS_PER_TERM,
+            "link_min_per_year": config.KEYWORD_MAP_LINK_MIN / 3,
+            "resolution": config.KEYWORD_MAP_RESOLUTION, "seed": config.KEYWORD_MAP_SEED}
+    check_private(tables, {"words": words, "constellation": info})
+    return {**tables, "keyword_words.json": words}, info
+
+
+def write_keywords_only(out):
+    """Add the constellation to an existing export without touching its other files."""
+    export, info = keyword_export()
+    if not export:
+        raise SystemExit("no keyword map yet: run python snapshot_scan.py, then keyword_map.py")
+    meta_path = out / "meta.json"
+    doc = json.loads(meta_path.read_text(encoding="utf-8"))
+    doc["files"] = sorted(set(doc["files"]) | set(export))
+    doc["constellation"] = {**info, "exported": date.today().isoformat(), "source_commit": commit()}
+    write(out, {**export, "meta.json": doc}, listed=doc["files"])
+    return export
+
+
 def readme(files):
     lines = ["# Tidemark data", "",
              "Exported by `public_export.py` in "
@@ -335,14 +411,18 @@ def build(src_dir=None, doc=None, today=None):
     tables = {k: v for k, v in tables.items() if v}
     terms = json.loads(config.BACKTEST_TERMS.read_text(encoding="utf-8"))
     checks = json.loads(config.ABSORPTION_CHECKS.read_text(encoding="utf-8"))
-    files = list(tables) + ["absorption_checks.json", "backtest_terms.json", "meta.json"]
+    words, constellation = keyword_export()
+    files = list(tables) + ["absorption_checks.json", "backtest_terms.json", "meta.json", *words]
     info = meta(files, series, doc, today)
+    if constellation:
+        info["constellation"] = {**constellation, "exported": info["exported"],
+                                 "source_commit": info["source_commit"]}
     check_private(tables, {"terms": terms, "checks": checks, "meta": info})
-    return {**tables, "absorption_checks.json": checks, "backtest_terms.json": terms,
+    return {**tables, **words, "absorption_checks.json": checks, "backtest_terms.json": terms,
             "meta.json": info}
 
 
-def write(out, export):
+def write(out, export, listed=None):
     out.mkdir(parents=True, exist_ok=True)
     for name, data in export.items():
         if name.endswith(".csv"):
@@ -350,20 +430,25 @@ def write(out, export):
         else:
             (out / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
                                     encoding="utf-8")
-    (out / "README.md").write_text(readme(export), encoding="utf-8")
+    (out / "README.md").write_text(readme(listed or export), encoding="utf-8")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(config.PUBLIC_EXPORT_DIR),
                     help="folder to write to, e.g. ../tidemark-health/data")
+    ap.add_argument("--only-keywords", action="store_true",
+                    help="add the keyword constellation to an export already in --out")
     args = ap.parse_args()
     out = Path(args.out).resolve()
     inside = out == config.ROOT or config.ROOT in out.parents
     if inside and config.ROOT / "outputs" not in [out, *out.parents]:
         raise SystemExit(f"{out} is inside paper-atlas; export to outputs/ or another repo")
-    export = build()
-    write(out, export)
+    if args.only_keywords:
+        export = write_keywords_only(out)
+    else:
+        export = build()
+        write(out, export)
     for name, data in export.items():
         print(f"  {name:22} {len(data) if isinstance(data, list) else '':>6}")
     print(f"Wrote the public export to {out}")

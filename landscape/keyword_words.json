@@ -1,0 +1,1784 @@
+{
+ "about": "Hand choices behind keyword_map.py. merge: other spellings counted as one keyword. left_out: words not drawn, with the reason. labels: how a keyword is written on the map. groups: a hand-written name for each group the data finds, tied to one keyword that must be in it. Nothing here adds a keyword to the map; change it only with a line in the log.",
+ "log": [
+  {
+   "date": "2026-12-25",
+   "change": "First version, written after reading the several hundred most used keywords."
+  }
+ ],
+ "merge": [
+  {
+   "into": "large language models",
+   "spellings": [
+    "large language model",
+    "llm",
+    "llms",
+    "large language models (llms)",
+    "large language model (llm)",
+    "artificial intelligence large language models"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "chatgpt",
+   "spellings": [
+    "chatgpt-4",
+    "chatgpt-4o",
+    "chatgpt-3.5",
+    "gpt-4",
+    "gpt-4o",
+    "gpt-3.5",
+    "chat gpt",
+    "gpt-4 turbo",
+    "chatgpt 4.0",
+    "chatgpt-5",
+    "gpt-5",
+    "openai chatgpt",
+    "chatgpt-4 omni"
+   ],
+   "why": "versions of one product"
+  },
+  {
+   "into": "google gemini",
+   "spellings": [
+    "gemini",
+    "google bard",
+    "bard",
+    "gemini advanced"
+   ],
+   "why": "versions of one product"
+  },
+  {
+   "into": "ai chatbots",
+   "spellings": [
+    "chatbots",
+    "chatbot",
+    "ai chatbot",
+    "artificial intelligence chatbots",
+    "conversational agents",
+    "conversational ai",
+    "large language model chatbots"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "generative ai",
+   "spellings": [
+    "generative artificial intelligence",
+    "genai"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "agentic ai",
+   "spellings": [
+    "ai agents",
+    "ai agent",
+    "autonomous ai agents",
+    "multi-agent systems",
+    "agentic artificial intelligence",
+    "large language model agents",
+    "llm agents"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "retrieval-augmented generation",
+   "spellings": [
+    "retrieval augmented generation",
+    "rag"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "explainable ai",
+   "spellings": [
+    "explainable artificial intelligence",
+    "explainable machine learning",
+    "explainable deep learning",
+    "interpretable machine learning",
+    "model interpretability",
+    "interpretability",
+    "explainability",
+    "model explainability",
+    "interpretable deep learning",
+    "interpretable ai"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "shap",
+   "spellings": [
+    "shap feature importance",
+    "shap explainability",
+    "shap interpretability",
+    "shap analysis",
+    "shap values",
+    "shapley additive explanations",
+    "shapley additive explanations (shap)",
+    "shap explanations"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "convolutional neural networks",
+   "spellings": [
+    "convolutional neural network",
+    "deep convolutional neural networks",
+    "deep convolutional neural network",
+    "cnn",
+    "resnet",
+    "resnet50",
+    "resnet-50",
+    "resnet18",
+    "resnet101",
+    "vgg16",
+    "vgg19",
+    "densenet121",
+    "densenet",
+    "densenet201",
+    "mobilenetv2",
+    "mobilenet",
+    "inceptionv3",
+    "inception v3",
+    "xception",
+    "efficientnet",
+    "efficientnetb0",
+    "efficientnet-b0",
+    "alexnet",
+    "googlenet",
+    "3d convolutional neural network",
+    "1d convolutional neural network",
+    "3d convolutional neural networks",
+    "resnet-18"
+   ],
+   "why": "the general name for these model designs"
+  },
+  {
+   "into": "transformer models",
+   "spellings": [
+    "vision transformer",
+    "vision transformers",
+    "transformer",
+    "transformers",
+    "transformer model",
+    "swin transformer",
+    "transformer architecture",
+    "self-attention",
+    "attention mechanism",
+    "attention mechanisms",
+    "multi-head attention",
+    "transformer-based models"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "recurrent neural networks",
+   "spellings": [
+    "recurrent neural network",
+    "lstm",
+    "long short-term memory",
+    "bidirectional lstm",
+    "bilstm",
+    "gated recurrent unit",
+    "long short-term memory networks"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "gradient boosting",
+   "spellings": [
+    "xgboost",
+    "lightgbm",
+    "catboost",
+    "extreme gradient boosting",
+    "gradient boosting machine",
+    "gradient boosting decision tree",
+    "adaboost",
+    "light gradient boosting machine",
+    "xgboost model"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "random forest",
+   "spellings": [
+    "random forests",
+    "random forest classification",
+    "random forest model",
+    "random forest classifier",
+    "random survival forest",
+    "decision tree",
+    "decision trees",
+    "extra trees",
+    "random forest regression"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "support vector machine",
+   "spellings": [
+    "support vector machines",
+    "svm",
+    "support vector regression",
+    "support vector machine classification"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "medical image segmentation",
+   "spellings": [
+    "image segmentation",
+    "u-net",
+    "unet",
+    "nnu-net",
+    "semantic segmentation",
+    "automatic segmentation",
+    "automated segmentation",
+    "deep learning segmentation",
+    "tumor segmentation",
+    "3d u-net"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "federated learning",
+   "spellings": [
+    "privacy-preserving federated learning"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "clinical decision support",
+   "spellings": [
+    "clinical decision support systems",
+    "clinical decision support system",
+    "decision support system",
+    "decision support systems",
+    "decision support",
+    "clinical decision-making",
+    "clinical decision making",
+    "ai-assisted clinical decision support",
+    "ai clinical decision support"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "electronic health records",
+   "spellings": [
+    "electronic health record",
+    "electronic medical records",
+    "electronic health record data",
+    "ehr"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "natural language processing",
+   "spellings": [
+    "clinical natural language processing",
+    "nlp"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "wearable devices",
+   "spellings": [
+    "wearable sensors",
+    "wearable sensor",
+    "wearables",
+    "wearable technology",
+    "wearable health monitoring",
+    "wearable device",
+    "smartwatch"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "telemedicine",
+   "spellings": [
+    "telehealth",
+    "teleconsultation",
+    "teledermatology"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "remote patient monitoring",
+   "spellings": [
+    "remote monitoring",
+    "remote health monitoring"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "mobile health",
+   "spellings": [
+    "mobile health apps",
+    "mobile application",
+    "mhealth",
+    "mobile health applications",
+    "mobile applications",
+    "smartphone application"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "internet of things",
+   "spellings": [
+    "internet of medical things",
+    "iot",
+    "iot healthcare",
+    "healthcare iot"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "digital twins",
+   "spellings": [
+    "digital twin",
+    "digital twin technology",
+    "medical digital twins"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai ethics",
+   "spellings": [
+    "ethics of ai",
+    "ethical considerations",
+    "medical ethics",
+    "ethical ai",
+    "ethics",
+    "ai ethics in healthcare",
+    "ethics of artificial intelligence",
+    "ethical challenges",
+    "ethical implications"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "algorithmic bias",
+   "spellings": [
+    "algorithmic fairness",
+    "bias in ai",
+    "ai bias",
+    "bias mitigation",
+    "fairness",
+    "algorithmic bias in healthcare",
+    "data bias"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai governance",
+   "spellings": [
+    "ai regulation",
+    "regulatory frameworks",
+    "regulatory framework",
+    "regulatory challenges",
+    "regulatory compliance",
+    "ai policy",
+    "medical device regulation"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "data privacy",
+   "spellings": [
+    "patient privacy",
+    "privacy",
+    "data security",
+    "data privacy and security",
+    "patient data privacy",
+    "privacy and security"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "trust in ai",
+   "spellings": [
+    "clinician trust",
+    "trust in artificial intelligence",
+    "patient trust",
+    "ai trust",
+    "trust"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai adoption",
+   "spellings": [
+    "artificial intelligence adoption",
+    "ai adoption barriers",
+    "clinical implementation of ai",
+    "clinical implementation",
+    "implementation barriers",
+    "ai implementation",
+    "ai implementation in healthcare",
+    "ai adoption in healthcare",
+    "barriers to ai adoption",
+    "ai adoption in health care",
+    "ai integration in healthcare",
+    "clinical workflow integration"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "health equity",
+   "spellings": [
+    "health disparities",
+    "healthcare disparities",
+    "health care disparities"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "human-ai collaboration",
+   "spellings": [
+    "human oversight",
+    "human-ai interaction",
+    "human-in-the-loop",
+    "human-ai teaming"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "medical education",
+   "spellings": [
+    "medical students",
+    "artificial intelligence in medical education",
+    "ai in medical education",
+    "medical student education",
+    "medical student perceptions",
+    "undergraduate medical education",
+    "artificial intelligence in education",
+    "health professions education"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai literacy",
+   "spellings": [
+    "attitudes toward ai",
+    "artificial intelligence literacy",
+    "attitudes toward artificial intelligence",
+    "ai competencies"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "patient education",
+   "spellings": [
+    "readability",
+    "patient education materials",
+    "health literacy",
+    "patient information"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "radiomics",
+   "spellings": [
+    "radiomic features",
+    "ct radiomics",
+    "mri radiomics",
+    "deep learning radiomics",
+    "multiparametric mri radiomics"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "magnetic resonance imaging",
+   "spellings": [
+    "mri",
+    "brain mri",
+    "multiparametric mri",
+    "mri reconstruction",
+    "diffusion-weighted imaging",
+    "mri classification",
+    "mri images",
+    "t1-weighted imaging",
+    "t2-weighted imaging",
+    "dynamic contrast-enhanced mri"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "computed tomography",
+   "spellings": [
+    "ct",
+    "ct imaging",
+    "contrast-enhanced ct",
+    "ct images"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "chest radiography",
+   "spellings": [
+    "chest x-ray images",
+    "chest x-ray",
+    "chest radiographs",
+    "chest x-rays",
+    "chest x-ray classification",
+    "chest radiograph"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "retinal imaging",
+   "spellings": [
+    "fundus images",
+    "fundus photography",
+    "retinal fundus images",
+    "retinal images",
+    "color fundus photography"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "optical coherence tomography",
+   "spellings": [
+    "oct",
+    "oct angiography"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "diabetic retinopathy",
+   "spellings": [
+    "diabetic retinopathy detection",
+    "diabetic retinopathy screening",
+    "diabetic retinopathy classification"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "digital pathology",
+   "spellings": [
+    "whole slide images",
+    "whole slide imaging",
+    "computational pathology",
+    "histopathology images",
+    "histopathology",
+    "histopathological images",
+    "whole-slide images"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "electrocardiogram",
+   "spellings": [
+    "ecg",
+    "electrocardiography",
+    "ecg classification",
+    "12-lead ecg",
+    "ecg signals",
+    "ai-enhanced ecg",
+    "ecg signal processing",
+    "12-lead electrocardiogram"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "eeg",
+   "spellings": [
+    "electroencephalography",
+    "eeg classification",
+    "eeg signals",
+    "electroencephalogram",
+    "eeg signal processing",
+    "eeg decoding",
+    "resting-state eeg"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "brain-computer interface",
+   "spellings": [
+    "brain-computer interfaces",
+    "motor imagery",
+    "motor imagery classification"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "arrhythmia",
+   "spellings": [
+    "arrhythmia classification",
+    "arrhythmia detection",
+    "cardiac arrhythmia",
+    "cardiac arrhythmias",
+    "ecg arrhythmia classification",
+    "mit-bih arrhythmia database"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "heart disease",
+   "spellings": [
+    "heart disease prediction",
+    "cardiovascular disease",
+    "cardiovascular diseases",
+    "coronary artery disease",
+    "cardiovascular disease prediction",
+    "cardiovascular risk prediction",
+    "coronary heart disease",
+    "cardiovascular risk"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "alzheimer's disease",
+   "spellings": [
+    "alzheimer disease",
+    "alzheimer's disease classification",
+    "alzheimer's disease diagnosis",
+    "dementia",
+    "mild cognitive impairment",
+    "cognitive impairment",
+    "cognitive decline",
+    "alzheimer's disease detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "parkinson's disease",
+   "spellings": [
+    "parkinson disease",
+    "parkinson's disease detection",
+    "parkinson's disease diagnosis"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "brain tumor",
+   "spellings": [
+    "glioma",
+    "glioblastoma",
+    "brain tumors",
+    "brain tumor classification",
+    "brain tumor segmentation",
+    "brain tumor detection",
+    "meningioma",
+    "pituitary tumors",
+    "gliomas"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "breast cancer",
+   "spellings": [
+    "breast cancer diagnosis",
+    "breast cancer detection",
+    "breast cancer classification",
+    "breast cancer screening",
+    "breast cancer prediction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "mammography",
+   "spellings": [
+    "digital mammography",
+    "mammograms",
+    "screening mammography",
+    "digital breast tomosynthesis"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "lung cancer",
+   "spellings": [
+    "non-small cell lung cancer",
+    "lung adenocarcinoma",
+    "lung cancer detection",
+    "lung cancer diagnosis",
+    "lung cancer screening",
+    "lung cancer classification"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "skin cancer",
+   "spellings": [
+    "skin lesion classification",
+    "skin cancer classification",
+    "melanoma",
+    "skin cancer detection",
+    "melanoma detection",
+    "dermoscopic images",
+    "skin lesion segmentation",
+    "dermoscopy",
+    "skin cancer diagnosis",
+    "ham10000 dataset"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "prostate cancer",
+   "spellings": [
+    "prostate cancer detection",
+    "prostate cancer diagnosis"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "colorectal cancer",
+   "spellings": [
+    "colon cancer",
+    "colorectal cancer screening"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "colonoscopy",
+   "spellings": [
+    "polyp detection",
+    "colorectal polyps",
+    "computer-aided polyp detection",
+    "polyp segmentation",
+    "adenoma detection rate",
+    "colorectal polyp detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "liver cancer",
+   "spellings": [
+    "hepatocellular carcinoma"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "diabetes",
+   "spellings": [
+    "diabetes mellitus",
+    "type 2 diabetes",
+    "type 2 diabetes mellitus",
+    "diabetes prediction",
+    "type 1 diabetes",
+    "diabetes management",
+    "gestational diabetes mellitus",
+    "early detection of diabetes",
+    "diabetes risk prediction",
+    "pima indians diabetes dataset",
+    "glycemic control"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "stroke",
+   "spellings": [
+    "acute ischemic stroke",
+    "ischemic stroke",
+    "stroke prediction",
+    "stroke risk prediction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "kidney disease",
+   "spellings": [
+    "chronic kidney disease",
+    "acute kidney injury",
+    "chronic kidney disease prediction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "fatty liver disease",
+   "spellings": [
+    "non-alcoholic fatty liver disease",
+    "metabolic dysfunction-associated steatotic liver disease",
+    "nafld",
+    "masld"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "autism spectrum disorder",
+   "spellings": [
+    "autism spectrum disorder detection",
+    "autism spectrum disorder diagnosis",
+    "autism",
+    "autism detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "depression",
+   "spellings": [
+    "major depressive disorder",
+    "depression detection",
+    "depressive symptoms"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "mental health",
+   "spellings": [
+    "digital mental health",
+    "mental health care",
+    "mental health support",
+    "mental health chatbots",
+    "mental health disorders"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "covid-19",
+   "spellings": [
+    "covid-19 pandemic",
+    "covid-19 detection",
+    "sars-cov-2",
+    "covid-19 diagnosis"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "epilepsy",
+   "spellings": [
+    "epileptic seizure detection",
+    "seizure detection",
+    "seizure prediction",
+    "epileptic seizure prediction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "sepsis",
+   "spellings": [
+    "sepsis prediction",
+    "septic shock",
+    "sepsis early detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "intensive care",
+   "spellings": [
+    "intensive care unit",
+    "mimic-iv",
+    "critical care",
+    "icu",
+    "mimic-iv database",
+    "intensive care units",
+    "mimic-iii"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "mortality prediction",
+   "spellings": [
+    "in-hospital mortality",
+    "all-cause mortality",
+    "in-hospital mortality prediction",
+    "mortality risk prediction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "precision medicine",
+   "spellings": [
+    "personalized medicine",
+    "personalized treatment",
+    "individualized treatment",
+    "personalized healthcare",
+    "individualized care",
+    "personalized treatment planning",
+    "individualized treatment planning",
+    "personalized care",
+    "personalized treatment plans"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "multi-omics",
+   "spellings": [
+    "multi-omics integration",
+    "multi-omics data integration",
+    "multiomics"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "single-cell sequencing",
+   "spellings": [
+    "single-cell rna sequencing",
+    "single-cell transcriptomics",
+    "single-cell rna-seq",
+    "single-cell analysis",
+    "single-cell sequencing analysis"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "tumor microenvironment",
+   "spellings": [
+    "tumor immune microenvironment",
+    "immune cell infiltration",
+    "immune infiltration",
+    "tumor-infiltrating lymphocytes"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "immunotherapy",
+   "spellings": [
+    "immune checkpoint inhibitors",
+    "immunotherapy response",
+    "cancer immunotherapy",
+    "immunotherapy response prediction",
+    "immune checkpoint blockade"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "biomarkers",
+   "spellings": [
+    "diagnostic biomarkers",
+    "biomarker discovery",
+    "predictive biomarkers",
+    "non-invasive biomarkers",
+    "prognostic biomarkers",
+    "prognostic biomarker"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "gene expression",
+   "spellings": [
+    "differentially expressed genes",
+    "hub genes",
+    "gene expression signatures",
+    "gene expression profiling",
+    "transcriptomics",
+    "gene expression analysis",
+    "weighted gene co-expression network analysis",
+    "wgcna",
+    "prognostic gene signature",
+    "differential gene expression",
+    "gene co-expression network",
+    "gene co-expression networks"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "drug discovery",
+   "spellings": [
+    "computational drug discovery",
+    "ai-driven drug discovery",
+    "virtual screening",
+    "de novo drug design",
+    "drug design",
+    "computational drug design"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "molecular docking",
+   "spellings": [
+    "molecular dynamics simulation",
+    "molecular dynamics simulations"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "adverse drug reactions",
+   "spellings": [
+    "adverse drug events",
+    "pharmacovigilance",
+    "drug safety",
+    "fda adverse event reporting system",
+    "faers",
+    "adverse drug event detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "drug-target interaction",
+   "spellings": [
+    "drug-target interaction prediction",
+    "drug-target interactions",
+    "drug-target affinity prediction",
+    "drug-target binding affinity"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "protein structure prediction",
+   "spellings": [
+    "alphafold",
+    "alphafold2",
+    "protein structure",
+    "alphafold 3",
+    "protein design"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "protein language models",
+   "spellings": [
+    "protein language model"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "graph neural networks",
+   "spellings": [
+    "graph neural network",
+    "graph convolutional network",
+    "graph convolutional networks",
+    "graph attention network"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "gut microbiome",
+   "spellings": [
+    "gut microbiota",
+    "microbiome"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "dental imaging",
+   "spellings": [
+    "panoramic radiography",
+    "cone-beam computed tomography",
+    "dental radiography",
+    "panoramic radiographs",
+    "dental radiographs"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai in dentistry",
+   "spellings": [
+    "artificial intelligence in dentistry",
+    "dental education"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai in radiology",
+   "spellings": [
+    "artificial intelligence in radiology",
+    "radiology",
+    "radiology workflow",
+    "radiology reports"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "robotic surgery",
+   "spellings": [
+    "robot-assisted surgery",
+    "surgical robotics",
+    "robotic-assisted surgery"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "surgical training",
+   "spellings": [
+    "surgical education",
+    "surgical simulation",
+    "surgical skill assessment",
+    "simulation-based training"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "virtual reality",
+   "spellings": [
+    "augmented reality",
+    "extended reality"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "nursing",
+   "spellings": [
+    "nursing education",
+    "nursing practice",
+    "nursing students",
+    "nurses",
+    "nursing care",
+    "artificial intelligence in nursing"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "triage",
+   "spellings": [
+    "emergency department",
+    "emergency medicine",
+    "emergency department triage",
+    "emergency triage"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "low-resource settings",
+   "spellings": [
+    "resource-limited settings",
+    "low- and middle-income countries",
+    "low-resource setting",
+    "underserved populations"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "surveillance of disease",
+   "spellings": [
+    "disease surveillance",
+    "public health surveillance",
+    "epidemic forecasting",
+    "infectious disease surveillance"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "medical imaging",
+   "spellings": [
+    "medical image analysis",
+    "medical image classification",
+    "diagnostic imaging",
+    "automated image analysis",
+    "medical imaging analysis",
+    "ai in medical imaging"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "computer-aided diagnosis",
+   "spellings": [
+    "automated diagnosis",
+    "computer-aided detection",
+    "ai-assisted diagnosis",
+    "computer-aided diagnosis system"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "multimodal ai",
+   "spellings": [
+    "multimodal fusion",
+    "multimodal data integration",
+    "multimodal deep learning",
+    "multimodal data fusion",
+    "multimodal learning",
+    "multimodal large language models",
+    "multimodal artificial intelligence"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "generative adversarial networks",
+   "spellings": [
+    "generative adversarial network",
+    "gan",
+    "gans"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "synthetic data",
+   "spellings": [
+    "synthetic data generation",
+    "synthetic medical images"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "foundation models",
+   "spellings": [
+    "foundation model",
+    "medical foundation models"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ultrasound",
+   "spellings": [
+    "ultrasound imaging",
+    "ultrasonography",
+    "breast ultrasound"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "echocardiography",
+   "spellings": [
+    "echocardiogram"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "sleep",
+   "spellings": [
+    "sleep staging",
+    "sleep stage classification",
+    "obstructive sleep apnea",
+    "polysomnography",
+    "sleep quality",
+    "automatic sleep staging"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "gait analysis",
+   "spellings": [
+    "gait"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "mass spectrometry",
+   "spellings": [
+    "metabolomics",
+    "proteomics",
+    "serum metabolomics"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "antimicrobial resistance",
+   "spellings": [
+    "antibiotic resistance",
+    "antimicrobial resistance prediction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "atrial fibrillation",
+   "spellings": [
+    "atrial fibrillation detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "radiotherapy",
+   "spellings": [
+    "radiation therapy",
+    "radiotherapy planning",
+    "treatment planning",
+    "adaptive radiotherapy",
+    "automated treatment planning"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "survival prediction",
+   "spellings": [
+    "overall survival",
+    "prognosis prediction",
+    "progression-free survival",
+    "survival analysis"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "older adults",
+   "spellings": [
+    "elderly patients",
+    "aging",
+    "elderly",
+    "elderly care"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "neuroimaging",
+   "spellings": [
+    "functional mri",
+    "functional connectivity",
+    "resting-state functional connectivity",
+    "resting-state fmri",
+    "structural mri",
+    "fmri"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "pneumonia",
+   "spellings": [
+    "pneumonia detection",
+    "community-acquired pneumonia"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "image reconstruction",
+   "spellings": [
+    "deep learning reconstruction",
+    "image denoising",
+    "low-dose ct",
+    "radiation dose reduction",
+    "deep learning image reconstruction",
+    "ct image reconstruction"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "ai in surgery",
+   "spellings": [
+    "artificial intelligence in surgery"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "glaucoma",
+   "spellings": [
+    "glaucoma detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  },
+  {
+   "into": "tuberculosis",
+   "spellings": [
+    "tuberculosis detection"
+   ],
+   "why": "same thing, or a narrower form of it"
+  }
+ ],
+ "left_out": [
+  {
+   "why": "the search terms that decide what counts as an AI paper, so they are on almost every paper",
+   "words": [
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "neural network",
+    "neural networks",
+    "artificial neural networks",
+    "artificial neural network",
+    "deep neural network",
+    "deep neural networks",
+    "machine learning models",
+    "machine learning model",
+    "machine learning classification",
+    "machine learning prediction",
+    "machine learning prediction models",
+    "machine learning prediction model",
+    "artificial intelligence in healthcare",
+    "ai in healthcare",
+    "machine learning algorithms",
+    "deep learning models",
+    "deep learning model",
+    "artificial intelligence in medicine",
+    "healthcare ai",
+    "ai",
+    "machine learning in healthcare",
+    "deep learning classification",
+    "supervised machine learning",
+    "supervised learning",
+    "machine learning diagnosis",
+    "hybrid deep learning model",
+    "multilayer perceptron",
+    "backpropagation neural network",
+    "artificial intelligence models",
+    "artificial intelligence tools",
+    "artificial intelligence applications",
+    "clinical ai",
+    "medical ai",
+    "medical artificial intelligence"
+   ]
+  },
+  {
+   "why": "how a study was run or scored, not what it was about",
+   "words": [
+    "diagnostic accuracy",
+    "external validation",
+    "prediction model",
+    "prediction models",
+    "predictive modeling",
+    "predictive modelling",
+    "predictive model",
+    "risk prediction model",
+    "prognostic model",
+    "risk prediction",
+    "outcome prediction",
+    "sensitivity and specificity",
+    "diagnostic performance",
+    "model performance",
+    "model validation",
+    "model comparison",
+    "model calibration",
+    "classification accuracy",
+    "classifier comparison",
+    "algorithm comparison",
+    "comparative analysis",
+    "model evaluation",
+    "benchmarking",
+    "cross-validation",
+    "internal validation",
+    "decision curve analysis",
+    "nomogram",
+    "interobserver agreement",
+    "inter-rater reliability",
+    "interobserver variability",
+    "interrater reliability",
+    "reproducibility",
+    "generalizability",
+    "model generalization",
+    "model generalizability",
+    "overfitting",
+    "sample size",
+    "risk of bias",
+    "systematic review",
+    "meta-analysis",
+    "bibliometric analysis",
+    "research trends",
+    "roc curve",
+    "auc",
+    "computational efficiency",
+    "image quality",
+    "signal-to-noise ratio",
+    "data quality",
+    "feature importance",
+    "predictive analytics",
+    "disease prediction",
+    "early prediction",
+    "computational modeling",
+    "benchmark dataset",
+    "performance metrics",
+    "clinical validation",
+    "clinical utility",
+    "predictive accuracy",
+    "diagnostic model",
+    "classification",
+    "prediction",
+    "multi-class classification",
+    "binary classification",
+    "disease classification",
+    "image classification",
+    "automated classification",
+    "small sample size",
+    "dataset quality",
+    "study heterogeneity",
+    "methodological quality",
+    "multicenter study",
+    "retrospective cohort study",
+    "response accuracy",
+    "time series forecasting",
+    "mathematical modeling",
+    "parameter estimation",
+    "real-time monitoring",
+    "real-time detection",
+    "noise reduction",
+    "quality assessment",
+    "validation"
+   ]
+  },
+  {
+   "why": "routine steps in building a model, used in every specialty",
+   "words": [
+    "hybrid machine learning",
+    "data scarcity",
+    "clinical data",
+    "medical data analysis",
+    "web application",
+    "machine learning classifiers",
+    "ensemble classifiers",
+    "autoencoder",
+    "image enhancement",
+    "reinforcement learning",
+    "automated medical diagnosis",
+    "medical diagnostics",
+    "disease detection",
+    "feature selection",
+    "feature extraction",
+    "feature engineering",
+    "class imbalance",
+    "hyperparameter optimization",
+    "hyperparameter tuning",
+    "data augmentation",
+    "dimensionality reduction",
+    "principal component analysis",
+    "image preprocessing",
+    "data preprocessing",
+    "smote",
+    "lasso",
+    "lasso feature selection",
+    "lasso regression",
+    "recursive feature elimination",
+    "stacking ensemble",
+    "ensemble learning",
+    "ensemble machine learning",
+    "stacking ensemble learning",
+    "k-nearest neighbors",
+    "naive bayes",
+    "logistic regression",
+    "linear regression",
+    "linear discriminant analysis",
+    "k-means clustering",
+    "feature fusion",
+    "optimization algorithm",
+    "missing data imputation",
+    "texture features",
+    "texture analysis",
+    "grad-cam",
+    "lime",
+    "transfer learning",
+    "fine-tuning",
+    "regression",
+    "clustering",
+    "unsupervised learning",
+    "unsupervised clustering",
+    "multi-task learning",
+    "computer vision",
+    "object detection",
+    "yolov8",
+    "yolov5",
+    "yolo",
+    "big data",
+    "big data analytics",
+    "predictive maintenance",
+    "data integration",
+    "data mining",
+    "pattern recognition",
+    "edge computing",
+    "cloud computing",
+    "interoperability",
+    "mobile deployment",
+    "image processing",
+    "multiscale feature fusion",
+    "multi-scale feature extraction",
+    "multi-scale feature fusion",
+    "contrastive learning",
+    "self-supervised learning",
+    "semi-supervised learning",
+    "weakly supervised learning",
+    "attention u-net",
+    "cox regression",
+    "bayesian optimization",
+    "wavelet transform",
+    "genetic algorithm",
+    "particle swarm optimization",
+    "computational cost",
+    "data standardization",
+    "data heterogeneity",
+    "open-source software"
+   ]
+  },
+  {
+   "why": "general clinical words that fit any specialty",
+   "words": [
+    "early detection",
+    "early diagnosis",
+    "early disease detection",
+    "early cancer detection",
+    "early screening",
+    "patient-centered care",
+    "inflammatory markers",
+    "hemoglobin",
+    "preventive medicine",
+    "prognostic signature",
+    "resource allocation",
+    "healthcare resource allocation",
+    "chronic disease management",
+    "mortality",
+    "tumor size",
+    "gender differences",
+    "patient selection",
+    "personalized learning",
+    "risk factors",
+    "risk stratification",
+    "risk assessment",
+    "prognostic factors",
+    "prognosis",
+    "diagnosis",
+    "disease diagnosis",
+    "differential diagnosis",
+    "treatment response prediction",
+    "treatment response",
+    "treatment outcome",
+    "comorbidities",
+    "age",
+    "sex differences",
+    "children",
+    "clinical features",
+    "quality of life",
+    "disease progression",
+    "disease progression prediction",
+    "patient stratification",
+    "length of hospital stay",
+    "postoperative complications",
+    "preoperative prediction",
+    "clinical translation",
+    "clinical workflow",
+    "workflow efficiency",
+    "body mass index",
+    "c-reactive protein",
+    "inflammation",
+    "smoking",
+    "non-invasive diagnosis",
+    "therapeutic target",
+    "therapeutic targets",
+    "patient safety",
+    "patient outcomes",
+    "patient-reported outcomes",
+    "quality of care",
+    "health care access",
+    "healthcare access",
+    "access to care",
+    "cost-effectiveness",
+    "technology adoption",
+    "digital health",
+    "innovation",
+    "primary care",
+    "health care delivery",
+    "healthcare delivery",
+    "healthcare quality",
+    "health management",
+    "smart healthcare",
+    "clinical reasoning",
+    "multiple-choice questions",
+    "informed consent",
+    "physical activity",
+    "metastasis",
+    "tumor heterogeneity",
+    "cancer diagnosis",
+    "cancer classification",
+    "recurrence prediction",
+    "benign versus malignant differentiation",
+    "patient engagement",
+    "patient satisfaction",
+    "medication adherence",
+    "interdisciplinary collaboration",
+    "critical thinking",
+    "academic integrity",
+    "digital transformation",
+    "technology acceptance",
+    "molecular subtypes",
+    "prognostic prediction",
+    "oxidative stress",
+    "health outcomes",
+    "health policy",
+    "risk management",
+    "public health",
+    "decision making",
+    "decision-making",
+    "early intervention",
+    "clinical trials",
+    "clinical practice",
+    "clinical guidelines",
+    "quality control",
+    "quality improvement",
+    "automation",
+    "standardization",
+    "cancer",
+    "disease severity",
+    "healthcare workers",
+    "health education",
+    "healthcare professionals",
+    "misinformation",
+    "accountability",
+    "transparency",
+    "stakeholder engagement",
+    "human error",
+    "lipid metabolism",
+    "molecular mechanisms",
+    "blood glucose",
+    "blood pressure",
+    "obesity risk",
+    "surgical outcomes",
+    "surgical planning",
+    "preoperative planning",
+    "postoperative outcomes"
+   ]
+  },
+  {
+   "why": "farming words left over after farming topics are removed",
+   "words": [
+    "precision agriculture",
+    "plant disease detection",
+    "plant disease classification",
+    "smart agriculture",
+    "food security",
+    "food safety",
+    "hyperspectral imaging",
+    "sustainable agriculture"
+   ]
+  }
+ ],
+ "labels": {
+  "chatgpt": "ChatGPT",
+  "ai chatbots": "AI chatbots",
+  "google gemini": "Gemini",
+  "generative ai": "Generative AI",
+  "agentic ai": "AI agents",
+  "explainable ai": "Explainable AI",
+  "shap": "SHAP",
+  "eeg": "EEG",
+  "covid-19": "COVID-19",
+  "ai ethics": "AI ethics",
+  "ai governance": "AI governance",
+  "ai adoption": "AI adoption",
+  "ai literacy": "AI literacy",
+  "ai in dentistry": "AI in dentistry",
+  "ai in radiology": "AI in radiology",
+  "ai in surgery": "AI in surgery",
+  "trust in ai": "Trust in AI",
+  "hba1c": "HbA1c",
+  "coronary ct angiography": "Coronary CT angiography",
+  "claude": "Claude",
+  "electrocardiogram": "ECG",
+  "magnetic resonance imaging": "MRI",
+  "computed tomography": "CT",
+  "chest radiography": "Chest X-ray",
+  "deepseek": "DeepSeek",
+  "intensive care": "Intensive care",
+  "surveillance of disease": "Disease surveillance",
+  "drug-target interaction": "Drug–target interaction",
+  "dna methylation": "DNA methylation",
+  "microrna": "MicroRNA",
+  "uk biobank": "UK Biobank",
+  "multimodal ai": "Multimodal AI",
+  "nhanes": "NHANES",
+  "traditional chinese medicine": "Traditional Chinese medicine",
+  "shapley": "SHAP",
+  "human-ai collaboration": "Human–AI collaboration",
+  "mrna": "mRNA",
+  "claude 3.5 sonnet": "Claude",
+  "pet/ct": "PET/CT"
+ },
+ "groups": [
+  {
+   "name": "Medical imaging",
+   "anchor": "medical imaging"
+  },
+  {
+   "name": "Heart, metabolism and risk",
+   "anchor": "diabetes"
+  },
+  {
+   "name": "Digital care",
+   "anchor": "telemedicine"
+  },
+  {
+   "name": "Genes, drugs and cancer",
+   "anchor": "gene expression"
+  },
+  {
+   "name": "Ethics and adoption",
+   "anchor": "ai ethics"
+  },
+  {
+   "name": "Language models",
+   "anchor": "chatgpt"
+  },
+  {
+   "name": "Brain and mind",
+   "anchor": "eeg"
+  },
+  {
+   "name": "Surgery",
+   "anchor": "robotic surgery"
+  }
+ ]
+}

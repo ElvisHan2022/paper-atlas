@@ -203,6 +203,14 @@ from the owner: "waveform" may be absorbing ECG/EKG, so heart waveform papers th
 EKG or electrocardiogram are counted beside papers that do. The pattern to look for is the old
 word reading "absorbed" while the new one rises. Add a pair only with a logged reason.
 
+Keyword map (added 2026-12-25, `snapshot_scan.py` then `keyword_map.py`): which keywords share
+papers in AI-in-health, for Tidemark's constellation page. The snapshot is OpenAlex's own public
+copy, so it needs no key and runs anywhere that can reach S3, including the cloud. Links are
+shared papers measured against chance (lift), groups are Louvain communities, and only spellings,
+omissions and group names are chosen by hand, all in `landscape/keyword_words.json`. The same scan
+could count the 26 watchlist fields from OpenAlex, which would retire their PubMed counts.
+`pyarrow` is needed by the scan only and is not in `environment.yml` until the owner agrees.
+
 OpenAlex needs a free API key since 13 Feb 2026 (keyless use has a small per-IP daily budget;
 search filters cost ten times a plain list). Put `OPENALEX_API_KEY` in `.env`; never commit it.
 

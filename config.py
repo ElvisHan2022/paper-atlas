@@ -205,6 +205,22 @@ TOPIC_SCAN_EXCLUDE_FIELDS = ["Agricultural and Biological Sciences"]
 TOPIC_SCAN_MAX_PAGES = 60     # safety stop for group_by paging (200 topics a page)
 ABSORPTION_CHECKS = LANDSCAPE_SEED_DIR / "absorption_checks.json"  # old word vs new word pairs
 TERM_LOG = LANDSCAPE_SEED_DIR / "term_log.csv"   # every hand addition to what is counted, with its reason
+# Keyword map (snapshot_scan.py -> keyword_map.py): which keywords share papers in AI-in-health.
+KEYWORD_MAP_DIR = DATA_DIR / "keyword_map"
+KEYWORD_MAP_YEARS = (2015, 2026)       # publication years read from the snapshot
+KEYWORD_MAP_SPAN = (2015, 2025)        # years shown; the last is the last full year
+KEYWORD_MAP_WINDOW = (2023, 2025)      # links are measured over these years
+KEYWORD_MAP_TERMS = 140                # keywords with the most papers in the last full year
+KEYWORD_MAP_RISERS = 20                # plus the fastest growers not already in
+KEYWORD_MAP_RISER_MIN = 60             # papers a riser needs in the last full year
+KEYWORD_MAP_LINK_MIN = 20              # shared papers a link needs in the window
+KEYWORD_MAP_LINK_LIFT = 1.5            # and this many times what chance alone would give
+KEYWORD_MAP_LINKS_PER_TERM = 5         # each keyword keeps its strongest few; a link stays if either end keeps it
+KEYWORD_MAP_RESOLUTION = 1.1           # Louvain resolution: higher gives more, smaller groups
+KEYWORD_MAP_GROUP_MIN = 4              # a smaller group joins the one it is most linked to
+KEYWORD_MAP_RISING = 2.0               # grew at least this many times faster than AI in medicine: drawn in gold
+KEYWORD_MAP_SEED = 7
+KEYWORD_MAP_WORDS = LANDSCAPE_SEED_DIR / "keyword_words.json"  # merged spellings, words left out and why, group names
 PUBLIC_EXPORT_DIR = ROOT / "outputs" / "public"  # public_export.py default; Tidemark takes it from here
 # Same terms as each field's queries.pubmed_ai_suffix; decide whether a paper is "AI".
 LANDSCAPE_AI_TERMS = ["machine learning", "deep learning", "artificial intelligence",
