@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import baseline_growth  # noqa: E402
 import config  # noqa: E402
+import keyword_map  # noqa: E402
 import landscape  # noqa: E402
 import public_export  # noqa: E402
 import topic_scan  # noqa: E402
@@ -23,6 +24,8 @@ TODAY = date(2026, 12, 7)
 def fake_counts(tmp_path, monkeypatch):
     """yearly_counts.csv for every job in the real plan, then growth and shapes from it."""
     monkeypatch.setattr(config, "YEARLY_COUNTS_DIR", tmp_path)
+    monkeypatch.setattr(config, "KEYWORD_MAP_DIR", tmp_path / "keyword_map")
+    fake_keywords(tmp_path / "keyword_map")
     fake_topics(tmp_path)
     rows = []
     for i, (level, id_, label, kind, query) in enumerate(yearly_counts.plan()):
@@ -35,6 +38,20 @@ def fake_counts(tmp_path, monkeypatch):
         writer.writerows(rows)
     baseline_growth.main()
     trend_shapes.main()
+
+
+def fake_keywords(path):
+    """One link between two keywords, as keyword_map.py would leave it."""
+    path.mkdir()
+    term = {"group": 1, "group_label": "Eyes", "papers": 60, "papers_start": 25, "by_year": "25 60"}
+    keyword_map.write_csv(path / "keyword_terms.csv", [{"id": i, "label": i, **term} for i in "ab"],
+                          keyword_map.TERM_FIELDS)
+    keyword_map.write_csv(path / "keyword_links.csv", [{"a": "a", "b": "b", "shared": 30, "lift": 2}],
+                          keyword_map.LINK_FIELDS)
+    keyword_map.write_csv(path / "keyword_papers.csv", [{"a": "a", "b": "b", "paper": "W1", "title": "t",
+                          "year": 2025}], keyword_map.PAPER_FIELDS)
+    (path / "summary.json").write_text(json.dumps({"snapshot": "2026-10-14", "papers": 60, "growth": 2.4,
+                                                   "by_year": {"2021": 25, "2025": 60}}), encoding="utf-8")
 
 
 def fake_topics(path):
